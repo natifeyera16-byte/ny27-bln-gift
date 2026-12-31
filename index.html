@@ -3,22 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy New Year 2027, Blenyee! ♡</title>
+  <title>Happy New Year 2027, Blenushayeee! ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Ethiopic:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #070b24;
-      --bg-mid: #0e163b;
-      --bg-bot: #090c22;
-      --gold-1: #fff1b8;
+      --bg-1: #160c2d;
+      --bg-2: #28123f;
+      --bg-3: #0c1029;
+      --gold-1: #fff4c9;
       --gold-2: #f4d06f;
-      --gold-3: #d4a038;
-      --rose: #e63946;
-      --rose-deep: #9e1b24;
-      --text-light: #f6f4ff;
-      --text-soft: #c7cde8;
+      --gold-3: #c99432;
+      --rose-1: #ffd6e0;
+      --rose-2: #ff8fab;
+      --rose-3: #e0577c;
+      --rose-deep: #8f1d38;
+      --rosegold: #e8b4b8;
+      --ivory: #fffaf5;
+      --cream: #fdf0e6;
+      --text-light: #fff7fa;
+      --text-soft: #e2d4e8;
+      --font-title: 'Playfair Display', 'Noto Sans Ethiopic', Georgia, serif;
+      --font-body: 'Lora', 'Noto Sans Ethiopic', Georgia, serif;
+      --font-ui: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
     }
 
     * {
@@ -31,21 +39,87 @@
     html, body {
       width: 100%;
       min-height: 100%;
-      background: radial-gradient(circle at 50% 25%, #162254 0%, #0b1130 55%, #06091c 100%);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 143, 171, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 82% 15%, rgba(244, 208, 111, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 50% 80%, rgba(168, 70, 140, 0.24) 0%, transparent 48%),
+        linear-gradient(165deg, #1b0e36 0%, #2a1340 48%, #0f122e 100%);
       color: var(--text-light);
-      font-family: 'Montserrat', 'Noto Serif Ethiopic', sans-serif;
+      font-family: var(--font-ui);
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Background Canvas */
+    /* Animated Bokeh Orbs */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.28;
+      animation: bokehDrift 14s ease-in-out infinite alternate;
+    }
+
+    .bokeh.o1 { width: 220px; height: 220px; background: #ff8fab; top: 8%; left: -40px; animation-duration: 12s; }
+    .bokeh.o2 { width: 190px; height: 190px; background: #f4d06f; top: 22%; right: -50px; animation-duration: 15s; animation-delay: -3s; }
+    .bokeh.o3 { width: 260px; height: 260px; background: #c77dff; bottom: 8%; left: 12%; animation-duration: 18s; animation-delay: -6s; }
+    .bokeh.o4 { width: 170px; height: 170px; background: #ff758f; bottom: 18%; right: 8%; animation-duration: 13s; animation-delay: -4s; }
+
+    @keyframes bokehDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.12); }
+    }
+
+    /* Fireworks Canvas */
     #fireworks-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Falling Rose Petals & Sparkles */
+    #petal-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -30px;
+      width: 14px;
+      height: 18px;
+      border-radius: 75% 0 75% 25%;
+      background: linear-gradient(135deg, #ffd6e0 0%, #ff758f 55%, #b5173d 100%);
+      opacity: 0.78;
+      box-shadow: 0 2px 8px rgba(255, 117, 143, 0.35);
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg) rotateY(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% {
+        transform: translateY(108vh) translateX(var(--drift)) rotate(360deg) rotateY(180deg);
+        opacity: 0;
+      }
     }
 
     /* Floating Lantern Layer */
@@ -53,35 +127,34 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 2;
+      z-index: 3;
       overflow: hidden;
     }
 
     .sky-lantern {
       position: absolute;
-      bottom: -90px;
+      bottom: -100px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: lanternRise 11s ease-in forwards;
+      animation: lanternRise 11.5s ease-in forwards;
     }
 
     .lantern-body {
-      width: 54px;
-      height: 68px;
-      border-radius: 22px 22px 10px 10px;
+      width: 58px;
+      height: 72px;
+      border-radius: 24px 24px 12px 12px;
       background: radial-gradient(circle at 50% 65%, #fff7cc 0%, #ffb703 45%, #e85d04 88%, #9d0208 100%);
-      box-shadow: 0 0 28px 10px rgba(255, 183, 3, 0.55), inset 0 -10px 14px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 30px 12px rgba(255, 183, 3, 0.52), inset 0 -10px 14px rgba(255, 255, 255, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 6px;
       text-align: center;
-      font-size: 0.62rem;
-      font-weight: 600;
+      font-size: 0.65rem;
+      font-weight: 700;
       color: #4a1200;
-      line-height: 1.15;
-      overflow: hidden;
+      line-height: 1.2;
     }
 
     .lantern-flame {
@@ -95,14 +168,14 @@
 
     .lantern-label {
       margin-top: 6px;
-      background: rgba(10, 15, 42, 0.72);
-      border: 1px solid rgba(244, 208, 111, 0.4);
-      padding: 3px 9px;
+      background: rgba(24, 10, 40, 0.85);
+      border: 1px solid rgba(244, 208, 111, 0.55);
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--gold-1);
       white-space: nowrap;
-      max-width: 180px;
+      max-width: 220px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -111,10 +184,21 @@
       0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
       10% { opacity: 1; }
       50% { transform: translateY(-52vh) translateX(var(--sway)) scale(1); opacity: 1; }
-      100% { transform: translateY(-115vh) translateX(calc(var(--sway) * -1)) scale(0.68); opacity: 0; }
+      100% { transform: translateY(-116vh) translateX(calc(var(--sway) * -1)) scale(0.7); opacity: 0; }
     }
 
-    /* String Lights */
+    /* String Lights with Pearl Glow */
+    .lights-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      border-bottom: 1.5px solid rgba(255, 224, 232, 0.35);
+      z-index: 16;
+      pointer-events: none;
+    }
+
     .lights-bar {
       position: fixed;
       top: 0;
@@ -124,20 +208,9 @@
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      z-index: 15;
+      z-index: 17;
       pointer-events: none;
       padding: 0 8px;
-    }
-
-    .lights-wire {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 10px;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
-      z-index: 14;
-      pointer-events: none;
     }
 
     .bulb {
@@ -156,89 +229,111 @@
       left: 3px;
       width: 4px;
       height: 4px;
-      background: #444;
+      background: #c99432;
       border-radius: 1px;
     }
 
-    .bulb:nth-child(4n+1) { background: #ffd166; box-shadow: 0 0 12px 4px rgba(255, 209, 102, 0.75); animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ff758f; box-shadow: 0 0 12px 4px rgba(255, 117, 143, 0.75); animation-delay: 0.6s; }
-    .bulb:nth-child(4n+3) { background: #72efdd; box-shadow: 0 0 12px 4px rgba(114, 239, 221, 0.75); animation-delay: 1.2s; }
-    .bulb:nth-child(4n+4) { background: #c77dff; box-shadow: 0 0 12px 4px rgba(199, 125, 255, 0.75); animation-delay: 1.8s; }
+    .bulb:nth-child(4n+1) { background: #ffe599; box-shadow: 0 0 14px 4px rgba(255, 229, 153, 0.8); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ff8fab; box-shadow: 0 0 14px 4px rgba(255, 143, 171, 0.8); animation-delay: 0.6s; }
+    .bulb:nth-child(4n+3) { background: #ffd6e0; box-shadow: 0 0 14px 4px rgba(255, 214, 224, 0.8); animation-delay: 1.2s; }
+    .bulb:nth-child(4n+4) { background: #e0aaff; box-shadow: 0 0 14px 4px rgba(224, 170, 255, 0.8); animation-delay: 1.8s; }
 
     @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.08); }
+      0% { opacity: 0.5; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.1); }
     }
 
-    /* Global Floating Music Pill */
-    .music-pill {
-      position: fixed;
-      top: 30px;
-      right: 14px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(244, 208, 111, 0.45);
-      background: rgba(11, 17, 48, 0.75);
-      color: var(--gold-1);
-      font-size: 0.76rem;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: all 0.25s ease;
-    }
-
-    .music-pill:hover {
-      background: rgba(244, 208, 111, 0.22);
-      transform: scale(1.04);
-    }
-
-    .music-pill.active {
-      border-color: #ff758f;
-      box-shadow: 0 0 16px rgba(255, 117, 143, 0.4);
-    }
-
-    /* Floating Red Balloons */
+    /* Floating Luxury Balloons (Rose-gold & Ruby) */
     .balloon-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
       overflow: hidden;
     }
 
     .balloon {
       position: absolute;
-      width: 42px;
-      height: 52px;
+      width: 38px;
+      height: 48px;
       border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
-      background: radial-gradient(circle at 32% 28%, #ff758f 0%, #d91e36 52%, #7a0c18 100%);
-      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(217, 30, 54, 0.25);
-      opacity: 0.88;
+      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(255, 117, 143, 0.25);
+      opacity: 0.82;
       animation: floatBalloon 11s ease-in-out infinite alternate;
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 8px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: rotate(24deg);
     }
 
     .balloon::after {
       content: '';
       position: absolute;
-      bottom: -36px;
+      bottom: -34px;
       left: 50%;
       width: 1px;
-      height: 36px;
-      background: rgba(255, 255, 255, 0.25);
+      height: 34px;
+      background: rgba(244, 208, 111, 0.45);
     }
 
-    .balloon.b1 { top: 22%; left: 3%; animation-duration: 9s; transform: scale(0.9); }
-    .balloon.b2 { bottom: 18%; left: 6%; animation-duration: 12s; animation-delay: -3s; transform: scale(0.75); }
-    .balloon.b3 { top: 28%; right: 4%; animation-duration: 10s; animation-delay: -2s; transform: scale(1.05); }
-    .balloon.b4 { bottom: 14%; right: 7%; animation-duration: 13s; animation-delay: -5s; transform: scale(0.85); }
+    .balloon.b1 { top: 20%; left: 2%; background: radial-gradient(circle at 32% 28%, #ffe3ec 0%, #e63963 55%, #8f1030 100%); animation-duration: 9s; }
+    .balloon.b2 { bottom: 16%; left: 4%; background: radial-gradient(circle at 32% 28%, #fff6d1 0%, #f4c95d 55%, #a8741a 100%); animation-duration: 12s; animation-delay: -3s; transform: scale(0.8); }
+    .balloon.b3 { top: 26%; right: 2%; background: radial-gradient(circle at 32% 28%, #ffedf3 0%, #f284a4 55%, #9c2b52 100%); animation-duration: 10s; animation-delay: -2s; transform: scale(0.95); }
+    .balloon.b4 { bottom: 14%; right: 4%; background: radial-gradient(circle at 32% 28%, #ffe3ec 0%, #d92652 55%, #750e28 100%); animation-duration: 13s; animation-delay: -5s; transform: scale(0.82); }
 
     @keyframes floatBalloon {
       0% { transform: translateY(0px) rotate(-3deg); }
-      100% { transform: translateY(-28px) rotate(4deg); }
+      100% { transform: translateY(-26px) rotate(4deg); }
+    }
+
+    /* Global Top Pills */
+    .top-controls {
+      position: fixed;
+      top: 30px;
+      right: 12px;
+      left: 12px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .ctrl-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 208, 111, 0.55);
+      background: rgba(24, 11, 44, 0.82);
+      color: var(--gold-1);
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(255, 143, 171, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .ctrl-pill:hover {
+      background: rgba(244, 208, 111, 0.24);
+      transform: scale(1.04);
+    }
+
+    .ctrl-pill.active {
+      border-color: var(--rose-2);
+      box-shadow: 0 0 18px rgba(255, 143, 171, 0.5);
     }
 
     /* Screens */
@@ -251,8 +346,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 66px 20px 44px;
-      animation: fadeInScreen 0.75s ease forwards;
+      padding: 78px 16px 50px;
+      animation: fadeInScreen 0.7s ease forwards;
     }
 
     .screen.active {
@@ -264,31 +359,125 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Typography helpers */
-    .gold-script {
-      font-family: 'Great Vibes', cursive;
-      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+    /* Typography Helpers — Crystal Clear & Readable */
+    .gold-title {
+      font-family: var(--font-title);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: linear-gradient(180deg, #fff8d6 0%, #f5d16e 52%, #d49d35 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 12px rgba(244, 208, 111, 0.35));
+      filter: drop-shadow(0 3px 14px rgba(244, 208, 111, 0.32));
       line-height: 1.25;
       text-align: center;
     }
 
-    /* Screen 1: Envelope */
-    .env-heading {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.3rem, 7vw, 3.6rem);
-      color: #fff;
-      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.35);
-      margin-bottom: 26px;
+    .amharic-subtitle {
+      font-family: var(--font-ui);
+      font-weight: 500;
+      color: var(--rose-1);
       text-align: center;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Floral & Gold Dividers */
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px auto;
+      width: 100%;
+      max-width: 280px;
+      color: var(--gold-2);
+      font-size: 0.85rem;
+      opacity: 0.95;
+    }
+
+    .ornate-divider::before,
+    .ornate-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 208, 111, 0.75), transparent);
+    }
+
+    .ornate-divider.dark {
+      color: #b56576;
+    }
+
+    .ornate-divider.dark::before,
+    .ornate-divider.dark::after {
+      background: linear-gradient(90deg, transparent, rgba(181, 101, 118, 0.65), transparent);
+    }
+
+    /* Ornate Corner Filigree for Cards */
+    .ornate-card {
+      position: relative;
+    }
+
+    .corner-orn {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .corner-orn.tl { top: 8px; left: 8px; }
+    .corner-orn.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-orn.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-orn.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Screen 1: Envelope */
+    .crown-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .env-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-1);
+      background: rgba(255, 143, 171, 0.14);
+      border: 1px solid rgba(255, 143, 171, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .env-heading {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 6.2vw, 2.7rem);
+      color: #fff;
+      text-shadow: 0 3px 18px rgba(255, 143, 171, 0.45);
+      margin-top: 8px;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .env-sub {
+      font-size: 0.95rem;
+      color: var(--gold-1);
+      margin: 6px 0 22px;
+      text-align: center;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .envelope-wrap {
       position: relative;
-      width: min(300px, 82vw);
-      height: 196px;
+      width: min(306px, 84vw);
+      height: 198px;
       cursor: pointer;
       perspective: 1000px;
       transition: transform 0.35s ease;
@@ -302,9 +491,10 @@
       position: relative;
       width: 100%;
       height: 100%;
-      background: linear-gradient(145deg, #d62828 0%, #b5171e 60%, #8b1016 100%);
-      border-radius: 8px;
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      background: linear-gradient(145deg, #c9234b 0%, #9e1637 60%, #730e28 100%);
+      border-radius: 10px;
+      border: 1.5px solid rgba(244, 208, 111, 0.55);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 143, 171, 0.25), inset 0 1px 3px rgba(255, 255, 255, 0.3);
       overflow: hidden;
     }
 
@@ -317,17 +507,17 @@
     }
 
     .envelope-pocket-left {
-      background: linear-gradient(135deg, #c92323 0%, #a5161b 100%);
+      background: linear-gradient(135deg, #b81d42 0%, #8f1432 100%);
       clip-path: polygon(0 0, 52% 52%, 0 100%);
     }
 
     .envelope-pocket-right {
-      background: linear-gradient(225deg, #c92323 0%, #9b1318 100%);
+      background: linear-gradient(225deg, #b81d42 0%, #85122e 100%);
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
     }
 
     .envelope-pocket-bottom {
-      background: linear-gradient(0deg, #b8191f 0%, #d1262c 100%);
+      background: linear-gradient(0deg, #9c1637 0%, #c9264e 100%);
       clip-path: polygon(0 100%, 50% 45%, 100% 100%);
       box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.25);
     }
@@ -338,12 +528,12 @@
       left: 0;
       width: 100%;
       height: 62%;
-      background: linear-gradient(180deg, #e03131 0%, #b81b22 100%);
+      background: linear-gradient(180deg, #df365f 0%, #a5183a 100%);
       clip-path: polygon(0 0, 50% 100%, 100% 0);
       transform-origin: top center;
       transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 4;
-      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.32));
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
     }
 
     .wax-seal {
@@ -351,16 +541,15 @@
       top: 52%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffe699 0%, #d4a038 65%, #996d1a 100%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      background: radial-gradient(circle at 32% 28%, #fff3bd 0%, #e0ab3e 65%, #996d1a 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 18px rgba(244, 208, 111, 0.55);
+      border: 2px solid #fff0b8;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
-      color: #6b1116;
       z-index: 5;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
@@ -370,21 +559,23 @@
       left: 10%;
       width: 80%;
       bottom: 12px;
-      height: 120px;
-      background: linear-gradient(180deg, #fff8e7, #f5e2ba);
-      border-radius: 6px;
+      height: 122px;
+      background: linear-gradient(180deg, #fffaf0, #f8e3be);
+      border: 1.5px solid #d4a038;
+      border-radius: 8px;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #8b1e24;
-      font-family: 'Playfair Display', serif;
+      color: #8f1d38;
+      font-family: var(--font-title);
       font-weight: 700;
-      font-size: 1.7rem;
-      letter-spacing: 3px;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 2px;
     }
 
     .envelope-wrap.opening .envelope-flap {
@@ -398,62 +589,93 @@
     }
 
     .envelope-wrap.opening .envelope-card-peek {
-      transform: translateY(-84px);
+      transform: translateY(-86px);
     }
 
-    .tap-hint {
-      margin-top: 26px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      letter-spacing: 1px;
-      color: var(--text-soft);
-      animation: pulseSoft 1.8s infinite ease-in-out;
+    .tap-btn-hint {
+      margin-top: 24px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(255, 143, 171, 0.16);
+      border: 1px solid rgba(244, 208, 111, 0.55);
+      color: var(--gold-1);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      animation: pulseGlow 2s infinite ease-in-out;
+      backdrop-filter: blur(8px);
     }
 
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 143, 171, 0); transform: scale(1); }
+      50% { box-shadow: 0 0 22px rgba(255, 143, 171, 0.45); transform: scale(1.03); }
     }
 
     /* Screen 2: Main Hub */
     .hub-eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--text-soft);
-      margin-bottom: 6px;
+      color: var(--rose-1);
+      margin-bottom: 4px;
+      text-align: center;
     }
 
     .hub-title {
-      font-size: clamp(2.6rem, 9vw, 4.4rem);
+      font-size: clamp(1.85rem, 6.2vw, 2.75rem);
+      margin-bottom: 2px;
     }
 
     .hub-year {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 10vw, 4.4rem);
+      font-family: var(--font-title);
+      font-size: clamp(2.1rem, 7.5vw, 3.1rem);
       font-weight: 700;
-      letter-spacing: 4px;
-      background: linear-gradient(180deg, #fff5cc 0%, #f4d06f 55%, #c9922c 100%);
+      letter-spacing: 5px;
+      background: linear-gradient(180deg, #fff8d6 0%, #f4d06f 55%, #c9922c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 16px rgba(244, 208, 111, 0.3));
-      margin-top: -6px;
-      margin-bottom: 14px;
+      filter: drop-shadow(0 4px 14px rgba(244, 208, 111, 0.35));
+      margin-bottom: 10px;
+    }
+
+    /* Sparkling Pet-Name Ribbon */
+    .petname-ribbon {
+      max-width: 520px;
+      width: 100%;
+      padding: 12px 16px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 143, 171, 0.16) 0%, rgba(244, 208, 111, 0.12) 100%);
+      border: 1px solid rgba(244, 208, 111, 0.48);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 0 18px rgba(255, 143, 171, 0.12);
+      text-align: center;
+      backdrop-filter: blur(8px);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.75;
+      color: #fff4d6;
+    }
+
+    .petname-ribbon span.dot {
+      color: var(--rose-2);
+      margin: 0 4px;
     }
 
     /* Countdown Pill */
     .countdown-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 8px 18px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(244, 208, 111, 0.38);
+      background: rgba(24, 11, 44, 0.78);
+      border: 1px solid rgba(244, 208, 111, 0.5);
       color: var(--gold-1);
-      font-size: 0.8rem;
-      letter-spacing: 0.8px;
-      margin-bottom: 26px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
       backdrop-filter: blur(8px);
       cursor: pointer;
       transition: transform 0.2s ease;
@@ -461,18 +683,16 @@
 
     .countdown-pill:hover {
       transform: scale(1.04);
-      background: rgba(244, 208, 111, 0.14);
     }
 
     .countdown-num {
-      font-weight: 600;
       color: #ffd166;
     }
 
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(112px, 148px));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(112px, 152px));
+      gap: 14px;
       justify-content: center;
       max-width: 520px;
       width: 100%;
@@ -480,182 +700,228 @@
 
     @media (max-width: 520px) {
       .hub-grid {
-        grid-template-columns: repeat(2, minmax(126px, 158px));
-        gap: 15px;
+        grid-template-columns: repeat(2, minmax(134px, 1fr));
+        gap: 13px;
       }
     }
 
     .hub-item {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 16px 12px 13px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 143, 171, 0.07) 100%);
+      border: 1.2px solid rgba(244, 208, 111, 0.36);
+      border-radius: 18px;
+      padding: 15px 10px 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
+      gap: 6px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       position: relative;
-      transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .hub-item:hover {
-      transform: translateY(-6px) scale(1.03);
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(244, 208, 111, 0.55);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
-    }
-
-    .new-badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      font-size: 0.58rem;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ff758f, #e63946);
-      color: #fff;
+      transform: translateY(-5px) scale(1.02);
+      border-color: var(--gold-2);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 143, 171, 0.3);
     }
 
     .hub-icon {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .hub-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      color: var(--text-light);
-      letter-spacing: 0.4px;
+      font-family: var(--font-title);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+    }
+
+    .hub-label-am {
+      font-size: 0.74rem;
+      color: var(--rose-1);
+      font-weight: 500;
+    }
+
+    /* Full-width Featured Law Decree Card */
+    .hub-featured {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, rgba(244, 208, 111, 0.18) 0%, rgba(143, 29, 56, 0.45) 55%, rgba(255, 143, 171, 0.18) 100%);
+      border: 1.5px solid rgba(244, 208, 111, 0.72);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(244, 208, 111, 0.2);
+    }
+
+    .hub-featured-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .featured-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold-1);
     }
 
     .hub-caption {
-      margin-top: 22px;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1rem;
+      margin-top: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(20, 9, 36, 0.65);
+      font-size: 0.82rem;
       color: var(--text-soft);
       text-align: center;
     }
 
-    /* Back Button */
-    .back-btn {
-      margin-top: 28px;
-      padding: 9px 24px;
+    /* Buttons */
+    .pill-btn {
+      padding: 9px 19px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(15, 23, 58, 0.65);
-      color: var(--text-light);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.02rem;
+      border: 1.2px solid rgba(244, 208, 111, 0.65);
+      background: linear-gradient(135deg, rgba(244, 208, 111, 0.24) 0%, rgba(255, 143, 171, 0.22) 100%);
+      color: var(--gold-1);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      transition: all 0.22s ease;
+    }
+
+    .pill-btn:hover {
+      background: linear-gradient(135deg, rgba(244, 208, 111, 0.36) 0%, rgba(255, 143, 171, 0.34) 100%);
+      transform: translateY(-2px);
+    }
+
+    .back-btn {
+      margin-top: 24px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(255, 214, 224, 0.45);
+      background: rgba(22, 10, 42, 0.82);
+      color: #fff;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
       transition: all 0.25s ease;
     }
 
     .back-btn:hover {
-      background: rgba(244, 208, 111, 0.2);
+      background: rgba(244, 208, 111, 0.22);
       border-color: var(--gold-2);
       color: var(--gold-1);
     }
 
-    /* Screen 3: Letter */
     .section-title {
-      font-size: clamp(2.3rem, 8vw, 3.5rem);
-      margin-bottom: 18px;
+      font-size: clamp(1.65rem, 5.5vw, 2.35rem);
+      margin-bottom: 4px;
     }
 
+    .section-sub-pill {
+      max-width: 500px;
+      margin: 4px auto 18px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(22, 10, 42, 0.72);
+      border: 1px solid rgba(255, 143, 171, 0.3);
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Screen 3: Letter */
     .parchment {
       max-width: 560px;
       width: 100%;
-      padding: clamp(28px, 6vw, 44px) clamp(22px, 5vw, 38px);
+      padding: clamp(32px, 6vw, 46px) clamp(22px, 5vw, 38px);
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 250, 235, 0.85) 0%, transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(214, 174, 118, 0.45) 0%, transparent 60%),
-        linear-gradient(160deg, #f3e0bc 0%, #e5c690 50%, #d4ac70 100%);
-      color: #362211;
-      border-radius: 8px;
-      border: 2px solid #9e7442;
+        radial-gradient(circle at 18% 15%, rgba(255, 252, 246, 0.95) 0%, transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(244, 198, 206, 0.35) 0%, transparent 60%),
+        linear-gradient(160deg, #fffaf2 0%, #f8ebd8 55%, #f0dbc1 100%);
+      color: #361d26;
+      border-radius: 16px;
+      border: 2px solid #d4a038;
       box-shadow:
-        inset 0 0 38px rgba(105, 62, 22, 0.48),
-        inset 0 0 12px rgba(62, 31, 10, 0.55),
-        0 20px 45px rgba(0, 0, 0, 0.55);
+        inset 0 0 0 6px rgba(255, 250, 242, 0.9),
+        inset 0 0 0 7.5px rgba(212, 160, 56, 0.45),
+        0 24px 50px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(255, 143, 171, 0.22);
       text-align: center;
-      position: relative;
     }
 
     .letter-salutation {
-      font-family: 'Caveat', cursive;
-      font-size: 1.75rem;
+      font-family: var(--font-title);
+      font-size: 1.32rem;
       font-weight: 700;
-      margin-bottom: 14px;
-      color: #4a2612;
+      margin: 6px 0 12px;
+      color: #8f1d38;
+      line-height: 1.4;
+    }
+
+    .petname-box-light {
+      padding: 11px 14px;
+      margin: 12px 0 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 214, 224, 0.42) 0%, rgba(244, 208, 111, 0.22) 100%);
+      border: 1px dashed rgba(143, 29, 56, 0.42);
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.8;
+      color: #70152b;
     }
 
     .letter-body {
-      font-family: 'Caveat', 'Noto Serif Ethiopic', cursive;
-      font-size: clamp(1.22rem, 3.5vw, 1.42rem);
-      line-height: 1.72;
-      color: #3b2310;
-      margin-bottom: 14px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.78;
+      color: #3a2029;
+      margin-bottom: 13px;
+      font-weight: 500;
     }
 
-    .letter-amharic {
-      font-family: 'Noto Serif Ethiopic', serif;
-      font-size: clamp(0.95rem, 2.8vw, 1.06rem);
-      line-height: 1.85;
-      color: #4a2912;
-      margin: 14px 0;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(90, 50, 18, 0.28);
+    .letter-body-am {
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: #4a1e2b;
+      margin-bottom: 12px;
+      font-weight: 500;
     }
 
     .letter-sign {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2rem;
-      color: #5a1d1d;
+      font-family: var(--font-title);
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #8f1d38;
       margin-top: 14px;
     }
 
     /* Screen 4: Memories */
-    .memories-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      color: var(--text-soft);
-      margin-top: -12px;
-      margin-bottom: 22px;
-      text-align: center;
-    }
-
     .memories-actions {
       display: flex;
       gap: 10px;
       margin-bottom: 20px;
       flex-wrap: wrap;
       justify-content: center;
-    }
-
-    .pill-btn {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(244, 208, 111, 0.45);
-      background: rgba(244, 208, 111, 0.14);
-      color: var(--gold-1);
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill-btn:hover {
-      background: rgba(244, 208, 111, 0.28);
     }
 
     .polaroid-grid {
@@ -681,22 +947,23 @@
     }
 
     .polaroid {
-      background: #fdfbf7;
-      padding: 9px 9px 26px;
-      border-radius: 3px;
+      background: #fffdf9;
+      padding: 9px 9px 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(244, 208, 111, 0.45);
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
       position: relative;
       cursor: pointer;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
-    .polaroid:nth-child(even) { transform: rotate(2deg); }
+    .polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.8deg); }
 
     .polaroid:hover {
-      transform: rotate(0deg) scale(1.06);
+      transform: rotate(0deg) scale(1.05);
       z-index: 4;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 143, 171, 0.35);
     }
 
     .washi-tape {
@@ -704,9 +971,10 @@
       top: -10px;
       left: 50%;
       transform: translateX(-50%) rotate(-3deg);
-      width: 54px;
-      height: 18px;
-      background: rgba(244, 182, 194, 0.78);
+      width: 56px;
+      height: 17px;
+      border-radius: 2px;
+      background: repeating-linear-gradient(45deg, rgba(255, 182, 199, 0.85), rgba(255, 182, 199, 0.85) 5px, rgba(255, 224, 232, 0.9) 5px, rgba(255, 224, 232, 0.9) 10px);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
       pointer-events: none;
     }
@@ -714,10 +982,9 @@
     .polaroid-img-box {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #1b2245;
+      background: #231238;
       overflow: hidden;
-      border-radius: 2px;
-      position: relative;
+      border-radius: 3px;
     }
 
     .polaroid-img-box img {
@@ -729,24 +996,25 @@
 
     .polaroid-cap {
       margin-top: 9px;
-      font-family: 'Caveat', cursive;
-      font-size: 1.05rem;
-      color: #463a33;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5c2738;
       text-align: center;
     }
 
-    /* Lightbox / Slideshow Modal */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 20, 0.92);
-      z-index: 50;
+      background: rgba(12, 6, 26, 0.93);
+      z-index: 60;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
 
     .lightbox.open {
@@ -755,14 +1023,13 @@
     }
 
     .lightbox-polaroid {
-      background: #fdfbf7;
-      padding: 14px 14px 36px;
-      border-radius: 4px;
+      background: #fffdf9;
+      padding: 14px 14px 28px;
+      border-radius: 8px;
+      border: 2px solid #f4d06f;
       max-width: min(390px, 88vw);
       width: 100%;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      position: relative;
-      transform: rotate(-1deg);
     }
 
     .lightbox-polaroid img {
@@ -770,19 +1037,21 @@
       max-height: 55vh;
       object-fit: cover;
       display: block;
-      background: #1a2142;
+      background: #1a1033;
+      border-radius: 4px;
     }
 
     .lightbox-caption {
-      margin-top: 14px;
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      color: #3d312a;
+      margin-top: 12px;
+      font-family: var(--font-title);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #6b1d34;
       text-align: center;
     }
 
     .lightbox-controls {
-      margin-top: 20px;
+      margin-top: 18px;
       display: flex;
       gap: 10px;
       align-items: center;
@@ -790,17 +1059,17 @@
       justify-content: center;
     }
 
-    /* Screen 5: Flowers */
+    /* Screen 5: Flowers — Realistic Bouquet + Mini Photos + Grand Fireworks */
     .flower-stage {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 20px 26px;
+      grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
+      gap: 20px 24px;
       align-items: center;
-      max-width: 900px;
+      max-width: 980px;
       width: 100%;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 820px) {
       .flower-stage {
         grid-template-columns: 1fr;
         justify-items: center;
@@ -810,56 +1079,240 @@
     .flower-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       width: 100%;
-      max-width: 300px;
+      max-width: 330px;
+      position: relative;
+      z-index: 6;
     }
 
     .note-card {
-      background: rgba(255, 252, 245, 0.96);
-      color: #2e2420;
+      background: linear-gradient(150deg, rgba(255, 253, 249, 0.96) 0%, rgba(255, 240, 244, 0.96) 100%);
+      color: #3d1d29;
       padding: 14px 16px;
-      border-radius: 8px;
-      font-family: 'Cormorant Garamond', 'Noto Serif Ethiopic', serif;
-      font-size: 0.98rem;
-      line-height: 1.5;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      border-left: 3px solid var(--gold-3);
+      border-radius: 14px;
+      border: 1.5px solid rgba(212, 160, 56, 0.62);
+      border-left: 4px solid #d94c70;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.44), 0 0 14px rgba(255, 143, 171, 0.18);
       cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-align: center;
+      backdrop-filter: blur(8px);
     }
 
     .note-card:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 143, 171, 0.42);
+    }
+
+    .note-en {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.52;
+      color: #3a1a26;
+    }
+
+    .note-am {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #8f1d38;
+      margin-top: 6px;
+    }
+
+    .bouquet-center-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 6;
     }
 
     .bouquet-box {
-      width: min(260px, 70vw);
+      position: relative;
+      width: min(350px, 90vw);
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: transform 0.3s ease;
-      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45));
+      animation: bouquetFloat 5.5s ease-in-out infinite alternate;
     }
 
-    .bouquet-box:hover {
-      transform: scale(1.05) rotate(-1deg);
+    @keyframes bouquetFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-7px); }
+    }
+
+    .bouquet-aura {
+      position: absolute;
+      top: 10%;
+      left: 8%;
+      width: 84%;
+      height: 62%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 224, 153, 0.32) 0%, rgba(255, 143, 171, 0.24) 45%, transparent 72%);
+      filter: blur(22px);
+      pointer-events: none;
+      animation: auraPulse 3.6s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes auraPulse {
+      0% { transform: scale(0.92); opacity: 0.72; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .bouquet-real-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.56)) drop-shadow(0 0 24px rgba(255, 182, 199, 0.35));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .bouquet-svg-fallback {
+      display: none;
+      position: relative;
+      z-index: 1;
+      width: 82%;
+      height: 82%;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+    }
+
+    .bouquet-pins-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .flower-photo-pin {
+      position: absolute;
+      width: clamp(38px, 11vw, 50px);
+      height: clamp(38px, 11vw, 50px);
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #fff5c2 0%, #f4d06f 48%, #c99432 100%);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), 0 0 14px rgba(255, 224, 153, 0.58);
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+      pointer-events: auto;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, z-index 0s;
+      animation: pinShimmer 3.2s ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .flower-photo-pin:hover,
+    .flower-photo-pin:active {
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.24);
+      z-index: 12;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 143, 171, 0.95);
+    }
+
+    @keyframes pinShimmer {
+      0% { box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48), 0 0 9px rgba(255, 224, 153, 0.45); }
+      100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52), 0 0 18px rgba(255, 143, 171, 0.85); }
+    }
+
+    .flower-photo-pin img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      border: 1.5px solid #fffaf2;
+      background: #3a1938;
+    }
+
+    .pin-heart {
+      position: absolute;
+      bottom: -4px;
+      right: -3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #d92652;
+      border: 1.2px solid #fff3bd;
+      color: #fff;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    .bouquet-sparkle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 4;
+      color: #fff3bd;
+      text-shadow: 0 0 10px #ffd166, 0 0 18px #ff8fab;
+      animation: sparkleTwinkle 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes sparkleTwinkle {
+      0% { transform: scale(0.65) rotate(0deg); opacity: 0.35; }
+      100% { transform: scale(1.22) rotate(20deg); opacity: 1; }
+    }
+
+    .bouquet-hint {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(22, 10, 42, 0.78);
+      border: 1px solid rgba(244, 208, 111, 0.42);
+      font-size: 0.78rem;
+      color: var(--rose-1);
+      text-align: center;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    .firework-boost-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.4px solid rgba(255, 224, 153, 0.78);
+      background: linear-gradient(135deg, rgba(217, 38, 82, 0.55) 0%, rgba(201, 148, 50, 0.48) 100%);
+      color: #fff8d6;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 143, 171, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .firework-boost-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 224, 153, 0.55);
     }
 
     /* Screen 6: Our Song */
     .song-shell {
-      max-width: 440px;
+      max-width: 450px;
       width: 100%;
-      padding: 24px 22px 26px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(14, 21, 56, 0.62);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+      padding: 26px 22px 26px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(244, 208, 111, 0.55);
+      background: linear-gradient(155deg, rgba(35, 16, 61, 0.86) 0%, rgba(19, 12, 42, 0.9) 100%);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52), 0 0 24px rgba(255, 143, 171, 0.2);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .song-top {
@@ -873,16 +1326,15 @@
     .album-cover {
       width: 126px;
       height: 126px;
-      border-radius: 8px;
-      border: 2px solid rgba(255, 255, 255, 0.72);
-      background: radial-gradient(circle at 45% 40%, #3a235a 0%, #161d42 70%);
+      border-radius: 14px;
+      border: 2px solid var(--gold-2);
+      background: radial-gradient(circle at 45% 40%, #5c1e4a 0%, #211442 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
       overflow: hidden;
-      position: relative;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
@@ -891,25 +1343,25 @@
     }
 
     @keyframes glowPulse {
-      from { box-shadow: 0 0 14px rgba(244, 208, 111, 0.25); }
-      to { box-shadow: 0 0 26px rgba(255, 117, 143, 0.65); }
+      from { box-shadow: 0 0 14px rgba(244, 208, 111, 0.35); }
+      to { box-shadow: 0 0 28px rgba(255, 143, 171, 0.72); }
     }
 
     .play-mv-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .play-circle {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      border: none;
-      background: linear-gradient(145deg, #fff2d6, #e6c487);
-      color: #3a1f16;
-      font-size: 1.25rem;
+      border: 2px solid #fff3bd;
+      background: linear-gradient(145deg, #ffe9b3, #e6a96e);
+      color: #4f1224;
+      font-size: 1.3rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -923,79 +1375,74 @@
     }
 
     .play-caption {
-      font-size: 0.76rem;
-      color: var(--text-soft);
-      letter-spacing: 0.5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rose-1);
     }
 
     .song-heading {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2rem;
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 700;
       color: #fff;
-      line-height: 1.1;
     }
 
     .song-sub {
       font-size: 0.72rem;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.2px;
+      font-weight: 600;
       color: var(--gold-2);
       text-transform: uppercase;
-      margin-top: -10px;
+      margin-top: -8px;
     }
 
     .video-frame {
       width: 100%;
-      background: #fff;
+      background: linear-gradient(135deg, #fff5f8, #fcebd2);
       padding: 8px;
-      border-radius: 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-2);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     }
 
     .video-frame video {
       width: 100%;
       max-height: 250px;
-      border-radius: 3px;
-      background: #0d122b;
+      border-radius: 6px;
+      background: #0d1029;
       display: block;
     }
 
     .video-fallback {
       width: 100%;
       height: 195px;
-      border-radius: 3px;
-      background: linear-gradient(135deg, #1b1738 0%, #3a1c3f 55%, #162146 100%);
+      border-radius: 6px;
+      background: linear-gradient(135deg, #2b1442 0%, #5e1d40 55%, #1d1c4a 100%);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       color: var(--gold-1);
       text-align: center;
       padding: 16px;
     }
 
-    .song-footer {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 0.98rem;
-      color: var(--text-soft);
-    }
-
-    /* Screen 7: Love Jar */
+    /* Screen 7: Love Jar (Decorated & Super Readable) */
     .jar-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      max-width: 480px;
+      gap: 16px;
+      max-width: 500px;
       width: 100%;
     }
 
     .jar-wrap {
-      width: 165px;
-      height: 205px;
+      width: 184px;
+      height: 215px;
       cursor: pointer;
-      filter: drop-shadow(0 16px 28px rgba(255, 117, 143, 0.3));
+      filter: drop-shadow(0 16px 32px rgba(255, 143, 171, 0.38));
       transition: transform 0.25s ease;
     }
 
@@ -1009,28 +1456,34 @@
 
     @keyframes jarShake {
       0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(-10deg) scale(1.04); }
-      40% { transform: rotate(10deg) scale(1.04); }
-      60% { transform: rotate(-6deg); }
-      80% { transform: rotate(6deg); }
+      20% { transform: rotate(-9deg) scale(1.04); }
+      40% { transform: rotate(9deg) scale(1.04); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
     }
 
     .jar-note-paper {
       width: 100%;
-      min-height: 145px;
-      padding: 22px 20px;
-      border-radius: 12px;
-      background: linear-gradient(155deg, #fffaf0 0%, #fcebd2 100%);
-      color: #3a2315;
-      border: 1.5px solid #d4a038;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      min-height: 170px;
+      padding: 26px 24px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 224, 232, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 88%, rgba(244, 208, 111, 0.28) 0%, transparent 50%),
+        linear-gradient(155deg, #fffdfb 0%, #fff4eb 100%);
+      color: #361924;
+      border: 2px solid #d4a038;
+      box-shadow:
+        inset 0 0 0 5px rgba(255, 253, 251, 0.9),
+        inset 0 0 0 6.5px rgba(232, 180, 184, 0.65),
+        0 20px 42px rgba(0, 0, 0, 0.48),
+        0 0 26px rgba(255, 143, 171, 0.24);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 8px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      gap: 6px;
     }
 
     .jar-note-paper.pop {
@@ -1038,108 +1491,132 @@
     }
 
     @keyframes notePop {
-      0% { opacity: 0; transform: scale(0.84) translateY(14px); }
+      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .jar-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(143, 29, 56, 0.1);
+      border: 1px solid rgba(143, 29, 56, 0.25);
+      font-family: var(--font-ui);
       font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #b5171e;
-      font-weight: 600;
+      letter-spacing: 1.6px;
+      color: #9e1b3c;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
     .jar-text-en {
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      line-height: 1.4;
-      color: #331e10;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.65;
+      color: #361924;
     }
 
     .jar-text-am {
-      font-family: 'Noto Serif Ethiopic', serif;
-      font-size: 0.94rem;
-      line-height: 1.65;
-      color: #633418;
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.75;
+      color: #8f1d38;
     }
 
     .jar-counter {
-      font-size: 0.78rem;
-      color: var(--text-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(22, 10, 42, 0.78);
+      border: 1px solid rgba(244, 208, 111, 0.35);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-1);
     }
 
-    /* Screen 8: 2027 Wishes + Golden Scratch Card */
+    /* Screen 8: 2027 Wishes & Scratch Card */
     .wishes-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 22px;
-      max-width: 470px;
+      gap: 20px;
+      max-width: 490px;
       width: 100%;
     }
 
     .glass-card {
-      background: rgba(14, 21, 56, 0.66);
-      border: 1px solid rgba(244, 208, 111, 0.3);
-      border-radius: 18px;
-      padding: 20px 18px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(155deg, rgba(35, 16, 61, 0.84) 0%, rgba(18, 12, 42, 0.88) 100%);
+      border: 1.5px solid rgba(244, 208, 111, 0.48);
+      border-radius: 20px;
+      padding: 24px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 22px rgba(255, 143, 171, 0.16);
       text-align: center;
     }
 
     .card-kicker {
       font-size: 0.7rem;
-      letter-spacing: 2.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold-2);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .card-h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
+      font-family: var(--font-title);
+      font-size: 1.24rem;
+      font-weight: 700;
       color: #fff;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card-h3-am {
+      font-size: 0.86rem;
+      color: var(--rose-1);
+      margin-bottom: 14px;
+      font-weight: 500;
     }
 
     .scratch-wrap {
       position: relative;
       width: 100%;
-      max-width: 340px;
-      height: 148px;
+      max-width: 350px;
+      height: 170px;
       margin: 0 auto 10px;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       border: 2px solid var(--gold-2);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
       user-select: none;
     }
 
     .scratch-secret {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #fff8e7 0%, #ffe6b3 100%);
-      color: #4a1c1c;
+      background: linear-gradient(135deg, #fffaf2 0%, #ffe8e0 100%);
+      color: #4a1525;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      gap: 4px;
+      padding: 14px 16px;
+      gap: 6px;
     }
 
     .scratch-secret strong {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      color: #9e1b24;
+      font-family: var(--font-title);
+      font-size: 1.04rem;
+      color: #8f1d38;
     }
 
     .scratch-secret span {
-      font-family: 'Noto Serif Ethiopic', 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      color: #4a2a18;
-      line-height: 1.45;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: #4a2130;
+      font-weight: 500;
     }
 
     #scratch-canvas {
@@ -1152,8 +1629,9 @@
     }
 
     .scratch-hint {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-soft);
+      font-weight: 500;
     }
 
     .wish-input-row {
@@ -1164,18 +1642,18 @@
 
     .wish-input {
       flex: 1;
-      padding: 10px 13px;
+      padding: 11px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1.2px solid rgba(255, 214, 224, 0.35);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      font-family: inherit;
+      font-family: var(--font-ui);
       font-size: 0.88rem;
       outline: none;
     }
 
     .wish-input::placeholder {
-      color: rgba(199, 205, 232, 0.65);
+      color: rgba(226, 212, 232, 0.7);
     }
 
     .wish-input:focus {
@@ -1185,18 +1663,20 @@
     .wish-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       justify-content: center;
       margin-top: 12px;
     }
 
     .wish-chip {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-soft);
-      font-size: 0.74rem;
+      border: 1px solid rgba(244, 208, 111, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--rose-1);
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -1204,42 +1684,185 @@
     .wish-chip:hover {
       border-color: var(--gold-2);
       color: var(--gold-1);
-      background: rgba(244, 208, 111, 0.16);
+      background: rgba(244, 208, 111, 0.2);
     }
 
     .lantern-count-msg {
       margin-top: 10px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--gold-1);
       min-height: 18px;
+      font-weight: 500;
     }
 
-    /* Burst hearts/petals */
+    /* Screen 9: Official 2027 Love Decree (Tailored for a Law Student) */
+    .decree-card {
+      max-width: 560px;
+      width: 100%;
+      padding: clamp(32px, 6vw, 46px) clamp(22px, 5vw, 36px);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(244, 208, 111, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(255, 182, 199, 0.32) 0%, transparent 50%),
+        linear-gradient(165deg, #fffcf6 0%, #f8ebd4 55%, #f0dfc2 100%);
+      color: #2f1722;
+      border: 2.5px solid #c99432;
+      box-shadow:
+        inset 0 0 0 6px #fffaf0,
+        inset 0 0 0 8px rgba(201, 148, 50, 0.55),
+        0 24px 55px rgba(0, 0, 0, 0.58),
+        0 0 32px rgba(244, 208, 111, 0.25);
+      text-align: center;
+    }
+
+    .decree-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: #8f1d38;
+      margin-top: 6px;
+    }
+
+    .decree-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+      font-weight: 700;
+      color: #3d1220;
+      margin: 4px 0 2px;
+    }
+
+    .decree-title-am {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #8f1d38;
+    }
+
+    .article-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .article-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(201, 148, 50, 0.42);
+      border-left: 4px solid #8f1d38;
+    }
+
+    .article-head {
+      font-family: var(--font-title);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #8f1d38;
+      margin-bottom: 4px;
+    }
+
+    .article-en {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #381924;
+      font-weight: 500;
+    }
+
+    .article-am {
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: #5e182c;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .decree-seal-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(143, 29, 56, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sig-block {
+      text-align: left;
+      font-size: 0.8rem;
+      color: #4a1e2b;
+      line-height: 1.5;
+    }
+
+    .sig-name {
+      font-family: var(--font-title);
+      font-style: italic;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #8f1d38;
+    }
+
+    .gold-wax-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff5c2 0%, #dca43a 62%, #8f6215 100%);
+      border: 2px solid #fff3bd;
+      box-shadow: 0 6px 16px rgba(143, 98, 21, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #4a1220;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Burst items */
     .burst-item {
       position: fixed;
       pointer-events: none;
-      z-index: 60;
-      font-size: 1.35rem;
-      animation: burstFly 1.3s ease-out forwards;
+      z-index: 80;
+      font-size: 1.4rem;
+      animation: burstFly 1.35s ease-out forwards;
     }
 
     @keyframes burstFly {
       0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
-      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.35) rotate(24deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(24deg); }
     }
   </style>
 </head>
 <body>
+  <div class="bokeh-layer">
+    <div class="bokeh o1"></div>
+    <div class="bokeh o2"></div>
+    <div class="bokeh o3"></div>
+    <div class="bokeh o4"></div>
+  </div>
   <canvas id="fireworks-canvas"></canvas>
+  <div id="petal-layer"></div>
   <div id="lantern-layer"></div>
 
   <div class="lights-wire"></div>
   <div class="lights-bar" id="lights-bar"></div>
 
-  <button class="music-pill" id="global-music-pill" onclick="toggleMusicBox()" aria-label="Toggle ambient music">
-    <span id="pill-icon">🎵</span>
-    <span id="pill-text">Melody</span>
-  </button>
+  <div class="top-controls">
+    <button class="ctrl-pill" onclick="celebrateNow(event)" aria-label="Shower petals and fireworks">
+      <span>🌸</span>
+      <span>Sparkle</span>
+    </button>
+    <button class="ctrl-pill" id="global-music-pill" onclick="toggleMusicBox()" aria-label="Toggle ambient melody">
+      <span id="pill-icon">🎵</span>
+      <span id="pill-text">Melody</span>
+    </button>
+  </div>
 
   <div class="balloon-layer">
     <div class="balloon b1"></div>
@@ -1248,29 +1871,73 @@
     <div class="balloon b4"></div>
   </div>
 
+  <!-- Reusable SVG Def for Ornate Corner -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <g id="gold-corner">
+        <path d="M2,22 L2,5 Q2,2 5,2 L22,2" fill="none" stroke="#c99432" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6,16 C6,10 10,6 16,6" fill="none" stroke="#e0577c" stroke-width="1.3"/>
+        <circle cx="5" cy="5" r="2.2" fill="#f4d06f"/>
+      </g>
+      <g id="justice-scales">
+        <line x1="32" y1="8" x2="32" y2="52" stroke="#c99432" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="12" y1="18" x2="52" y2="18" stroke="#d4a038" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M22,52 L42,52 Q32,45 22,52 Z" fill="#c99432"/>
+        <circle cx="32" cy="8" r="3.4" fill="#ff8fab" stroke="#c99432" stroke-width="1.2"/>
+        <!-- Left pan -->
+        <line x1="14" y1="18" x2="8" y2="33" stroke="#c99432" stroke-width="1.3"/>
+        <line x1="14" y1="18" x2="20" y2="33" stroke="#c99432" stroke-width="1.3"/>
+        <path d="M6,33 Q14,42 22,33 Z" fill="#e6b650"/>
+        <!-- Right pan -->
+        <line x1="50" y1="18" x2="44" y2="33" stroke="#c99432" stroke-width="1.3"/>
+        <line x1="50" y1="18" x2="56" y2="33" stroke="#c99432" stroke-width="1.3"/>
+        <path d="M42,33 Q50,42 58,33 Z" fill="#e6b650"/>
+      </g>
+    </defs>
+  </svg>
+
   <!-- SCREEN 1: ENVELOPE -->
   <section class="screen active" id="screen-envelope">
-    <h1 class="env-heading">happy new year, love!</h1>
+    <div class="crown-crest">
+      <svg viewBox="0 0 64 64" width="44" height="44"><use href="#justice-scales"/></svg>
+      <span class="env-eyebrow">Sealed with Love • 2027</span>
+    </div>
+    <h1 class="env-heading">Happy New Year,<br/>My Blenushayeee!</h1>
+    <p class="env-sub">የኔ ቆንጆ • የኔ እንቁ • የኔ የጸሎቴ ምላሽ ♡</p>
+
     <div class="envelope-wrap" id="envelope-btn" role="button" tabindex="0" aria-label="Open envelope">
       <div class="envelope-body">
-        <div class="envelope-card-peek">2027</div>
+        <div class="envelope-card-peek">
+          <span>2027</span>
+          <span style="font-size:0.75rem;color:#c9234b;letter-spacing:1px;">FOR BLENUSHAYEEE</span>
+        </div>
         <div class="envelope-pocket-left"></div>
         <div class="envelope-pocket-right"></div>
         <div class="envelope-pocket-bottom"></div>
       </div>
       <div class="envelope-flap"></div>
-      <div class="wax-seal">♡</div>
+      <div class="wax-seal">
+        <svg viewBox="0 0 64 64" width="28" height="28">
+          <path d="M32 52 C14 38 10 24 18 16 C24 10 30 14 32 19 C34 14 40 10 46 16 C54 24 50 38 32 52 Z" fill="#8f1d38"/>
+        </svg>
+      </div>
     </div>
-    <p class="tap-hint">Tap to open!</p>
+
+    <button class="tap-btn-hint" onclick="openEnvelope()">Tap to Open • ክፈቺው የኔ ቆንጆ ♡</button>
   </section>
 
   <!-- SCREEN 2: MAIN HUB -->
   <section class="screen" id="screen-hub">
+    <svg viewBox="0 0 64 64" width="38" height="38" style="margin-bottom:4px;"><use href="#justice-scales"/></svg>
     <p class="hub-eyebrow">WELCOMING 2027 WITH YOU</p>
-    <h1 class="gold-script hub-title">Happy New Year, Blenyee!</h1>
+    <h1 class="gold-title hub-title">Happy New Year,<br/>Blenushayeee!</h1>
     <div class="hub-year">2027</div>
 
-    <div class="countdown-pill" id="countdown-pill" onclick="celebrateNow(event)" title="Tap for fireworks!">
+    <div class="petname-ribbon">
+      የኔ ቆንጆ<span class="dot">❀</span>የኔ Blenushayeee<span class="dot">❀</span>የኔ እንቁ<span class="dot">❀</span>የኔ የጸሎቴ ምላሽ<span class="dot">❀</span>የኔ ደስታዬ<span class="dot">❀</span>የመኖሬ ትርጉም<span class="dot">❀</span>የኔ ሁሉ ነገሬ
+    </div>
+
+    <div class="countdown-pill" id="countdown-pill" onclick="celebrateNow(event)" title="Tap for fireworks">
       <span>✨</span>
       <span id="countdown-text">Loading 2027...</span>
     </div>
@@ -1278,122 +1945,159 @@
     <div class="hub-grid">
       <div class="hub-item" onclick="showScreen('screen-letter')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="50" height="50">
-            <rect x="6" y="14" width="52" height="36" rx="4" fill="#c92323" />
-            <polygon points="6,14 32,35 58,14" fill="#e63946" />
-            <circle cx="32" cy="34" r="5" fill="#f4d06f" />
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <rect x="6" y="14" width="52" height="36" rx="5" fill="#b81d42" stroke="#f4d06f" stroke-width="1.5"/>
+            <polygon points="6,14 32,35 58,14" fill="#df365f"/>
+            <circle cx="32" cy="34" r="5.5" fill="#f4d06f"/>
           </svg>
         </div>
         <span class="hub-label">My Letter</span>
+        <span class="hub-label-am">ደብዳቤዬ</span>
       </div>
 
       <div class="hub-item" onclick="showScreen('screen-memories')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="50" height="50">
-            <rect x="8" y="12" width="32" height="38" rx="3" fill="#fff" transform="rotate(-8 24 31)" />
-            <rect x="12" y="16" width="24" height="24" fill="#2c3a7a" transform="rotate(-8 24 31)" />
-            <rect x="24" y="14" width="32" height="38" rx="3" fill="#fff8eb" transform="rotate(7 40 33)" />
-            <rect x="28" y="18" width="24" height="24" fill="#c94b6b" transform="rotate(7 40 33)" />
-            <text x="40" y="34" text-anchor="middle" fill="#fff" font-size="13">♡</text>
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <rect x="8" y="12" width="32" height="38" rx="3" fill="#fffaf5" transform="rotate(-8 24 31)"/>
+            <rect x="12" y="16" width="24" height="24" fill="#3a205c" transform="rotate(-8 24 31)"/>
+            <rect x="24" y="14" width="32" height="38" rx="3" fill="#fff2f5" transform="rotate(7 40 33)"/>
+            <rect x="28" y="18" width="24" height="24" fill="#c9365b" transform="rotate(7 40 33)"/>
+            <text x="40" y="34" text-anchor="middle" fill="#fff" font-size="13">♥</text>
           </svg>
         </div>
         <span class="hub-label">Memories</span>
+        <span class="hub-label-am">ትዝታዎቻችን</span>
       </div>
 
       <div class="hub-item" onclick="showScreen('screen-flowers')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="50" height="50">
-            <polygon points="18,32 46,32 36,58 28,58" fill="#dfb78c" />
-            <circle cx="24" cy="24" r="9" fill="#ff758f" />
-            <circle cx="40" cy="24" r="9" fill="#ffd166" />
-            <circle cx="32" cy="18" r="10" fill="#e63946" />
-            <circle cx="32" cy="30" r="8" fill="#ffadad" />
-            <rect x="26" y="42" width="12" height="5" rx="2" fill="#84a98c" />
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <polygon points="18,32 46,32 36,58 28,58" fill="#e8c8a2"/>
+            <circle cx="24" cy="24" r="9" fill="#ff8fab"/>
+            <circle cx="40" cy="24" r="9" fill="#ffd166"/>
+            <circle cx="32" cy="18" r="10" fill="#d92652"/>
+            <circle cx="32" cy="30" r="8" fill="#ffc2d1"/>
+            <rect x="26" y="42" width="12" height="5" rx="2" fill="#e0577c"/>
           </svg>
         </div>
-        <span class="hub-label">Flower</span>
+        <span class="hub-label">Flowers</span>
+        <span class="hub-label-am">አበባዎች</span>
       </div>
 
       <div class="hub-item" onclick="showScreen('screen-song')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="50" height="50">
-            <rect x="10" y="10" width="44" height="44" rx="10" fill="#232c5c" stroke="#f4d06f" stroke-width="2" />
-            <circle cx="32" cy="32" r="15" fill="#111630" stroke="#ff758f" stroke-width="2" />
-            <circle cx="32" cy="32" r="5" fill="#f4d06f" />
-            <text x="47" y="23" fill="#fff1b8" font-size="13">♫</text>
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <rect x="10" y="10" width="44" height="44" rx="11" fill="#2f1847" stroke="#f4d06f" stroke-width="2"/>
+            <circle cx="32" cy="32" r="15" fill="#150d26" stroke="#ff8fab" stroke-width="2"/>
+            <circle cx="32" cy="32" r="5" fill="#f4d06f"/>
+            <text x="46" y="23" fill="#fff4c9" font-size="13">♫</text>
           </svg>
         </div>
         <span class="hub-label">Our Song</span>
+        <span class="hub-label-am">ዘፈናችን</span>
       </div>
 
       <div class="hub-item" onclick="showScreen('screen-jar')">
-        <span class="new-badge">New</span>
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="50" height="50">
-            <rect x="21" y="7" width="22" height="7" rx="2" fill="#d4a038" />
-            <path d="M18,16 L46,16 C50,16 52,20 52,26 L52,50 C52,55 48,58 43,58 L21,58 C16,58 12,55 12,50 L12,26 C12,20 14,16 18,16 Z" fill="rgba(255,241,184,0.18)" stroke="#f4d06f" stroke-width="2.2" />
-            <text x="25" y="42" fill="#ff758f" font-size="14">♥</text>
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <rect x="21" y="7" width="22" height="7" rx="2" fill="#e5b344"/>
+            <path d="M18,16 L46,16 C50,16 52,20 52,26 L52,50 C52,55 48,58 43,58 L21,58 C16,58 12,55 12,50 L12,26 C12,20 14,16 18,16 Z" fill="rgba(255,214,224,0.22)" stroke="#f4d06f" stroke-width="2.2"/>
+            <rect x="16" y="15" width="32" height="4" rx="2" fill="#e0577c"/>
+            <text x="23" y="42" fill="#ff8fab" font-size="13">♥</text>
             <text x="36" y="34" fill="#ffd166" font-size="12">♥</text>
-            <text x="33" y="51" fill="#ffadad" font-size="13">♥</text>
-            <text x="21" y="52" fill="#72efdd" font-size="10">★</text>
+            <text x="31" y="51" fill="#ffc2d1" font-size="12">♥</text>
           </svg>
         </div>
         <span class="hub-label">Love Jar</span>
+        <span class="hub-label-am">የፍቅር ማሰሮ</span>
       </div>
 
       <div class="hub-item" onclick="showScreen('screen-wishes')">
-        <span class="new-badge">New</span>
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="50" height="50">
-            <rect x="17" y="10" width="30" height="38" rx="12" fill="url(#lgrad)" stroke="#fff1b8" stroke-width="1.5" />
+          <svg viewBox="0 0 64 64" width="48" height="48">
             <defs>
               <radialGradient id="lgrad" cx="50%" cy="60%" r="55%">
-                <stop offset="0%" stop-color="#fff3b0" />
-                <stop offset="55%" stop-color="#ffb703" />
-                <stop offset="100%" stop-color="#d62828" />
+                <stop offset="0%" stop-color="#fff3b0"/>
+                <stop offset="55%" stop-color="#ffb703"/>
+                <stop offset="100%" stop-color="#c9234b"/>
               </radialGradient>
             </defs>
-            <ellipse cx="32" cy="48" rx="8" ry="3.5" fill="#fff1b8" />
-            <text x="32" y="33" text-anchor="middle" fill="#6b1116" font-size="13">♡</text>
+            <rect x="17" y="10" width="30" height="38" rx="12" fill="url(#lgrad)" stroke="#fff1b8" stroke-width="1.5"/>
+            <ellipse cx="32" cy="48" rx="8" ry="3.5" fill="#fff1b8"/>
+            <text x="32" y="33" text-anchor="middle" fill="#6b1126" font-size="13">♥</text>
           </svg>
         </div>
         <span class="hub-label">2027 Wishes</span>
+        <span class="hub-label-am">ምኞቶች እና ስጦታ</span>
+      </div>
+
+      <!-- Featured Law-Student Honor Card -->
+      <div class="hub-item hub-featured" onclick="showScreen('screen-decree')">
+        <svg viewBox="0 0 64 64" width="46" height="46" style="flex-shrink:0;"><use href="#justice-scales"/></svg>
+        <div class="hub-featured-text">
+          <span class="featured-tag">⚖ Special Tribute • ለሕግ ተማሪዋ</span>
+          <span class="hub-label" style="font-size:1.05rem;">Official 2027 Decree of Love</span>
+          <span class="hub-label-am" style="font-size:0.78rem;">የፍቅር እና የ2027 የቃል ኪዳን ሰነድ</span>
+        </div>
       </div>
     </div>
 
-    <p class="hub-caption">Click one to open ♡ (Tap anywhere in the sky for fireworks!)</p>
+    <p class="hub-caption">Tap any card to open ♡ • Tap the sky for heart fireworks ✨</p>
   </section>
 
   <!-- SCREEN 3: LETTER -->
   <section class="screen" id="screen-letter">
-    <h2 class="gold-script section-title">A letter for you</h2>
-    <div class="parchment">
-      <div class="letter-salutation">Happy New Year, my love!</div>
+    <h2 class="gold-title section-title">A Letter for You</h2>
+    <p class="section-sub-pill">ለአንቺ ከልቤ የተጻፈ ደብዳቤ ❀</p>
+
+    <div class="parchment ornate-card">
+      <svg class="corner-orn tl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn tr" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn bl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn br" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+
+      <svg viewBox="0 0 64 64" width="42" height="42" style="margin:0 auto;"><use href="#justice-scales"/></svg>
+      <div class="letter-salutation">Happy New Year 2027,<br/>My Dearest Blenushayeee,</div>
+
+      <div class="petname-box-light">
+        የኔ ቆንጆ • የኔ Blenushayeee • የኔ እንቁ<br/>
+        የኔ የጸሎቴ ምላሽ • የኔ ደስታዬ • የመኖሬ ትርጉም • የኔ ሁሉ ነገሬ
+      </div>
+
       <p class="letter-body">
-        Thank you for being the best part of my year and for making even the most ordinary days feel special.
-        Every laugh, every late-night chat, and every memory we made together means more to me than words can say.
+        As we step into 2027, my heart is overflowing with love and gratitude for you. Loving you is one of the greatest
+        blessings of my life. I admire your gentle heart, your sharp mind, and the dedication you bring to your law studies
+        every single day. I believe in your brilliance and your future more than words can express.
       </p>
       <p class="letter-body">
-        Here’s to 2027 — more laughter, more memories, and more beautiful moments side by side.
-        I hope you always remember how deeply appreciated, cherished, and loved you are.
+        My sincere wish for you this year is deep peace, lasting joy, radiant health, top success in every exam,
+        and the fulfillment of every dream you hold in your heart. I promise to stand beside you with patience, respect,
+        and steady love through every season.
       </p>
-      <p class="letter-amharic">
-        ብሌንዬ፣ የልቤ ማረፊያ — አዲሱ 2027 ዓመት የሰላም፣ የደስታና ፍቅራችን ይበልጥ የሚያብብበት ዓመት ይሁንልን። ሁልጊዜም ከጎንሽ ነኝ።
+
+      <div class="ornate-divider dark">❀ ❖ ❀</div>
+
+      <p class="letter-body-am">
+        አዲሱ 2027 ዓመት የሰላም፣ የደስታ፣ የጤና እና የትምህርት ስኬት ዓመት ይሁንልሽ። እንደ ጎበዝ የሕግ ተማሪ የምታደርጊውን ጥረትና
+        ጥንካሬ በጣም አደንቃለሁ፤ ድካምሽ ሁሉ በታላቅ ስኬትና ክብር ይካስ። በሕይወቴ ውስጥ ስላለሽ ከልቤ አመሰግናለሁ—
+        በ2027 እና በቀጣዮቹም ዓመታት ሁሉ ሁልጊዜም ከጎንሽ ነኝ።
       </p>
-      <div class="letter-sign">With all my love, Natty ♡</div>
+
+      <div class="letter-sign">Forever yours • እስከ ዘላለም ያንቺ፣ Natty ♡</div>
     </div>
-    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back • ተመለሺ</button>
   </section>
 
   <!-- SCREEN 4: MEMORIES -->
   <section class="screen" id="screen-memories">
-    <h2 class="gold-script section-title">Our little memories</h2>
-    <p class="memories-sub">Ten moments to carry into the new year</p>
+    <h2 class="gold-title section-title">Our Little Memories</h2>
+    <p class="section-sub-pill">Ten precious moments to carry into 2027 • ወደ 2027 የምንይዛቸው ትዝታዎች ♡</p>
     <div class="memories-actions">
       <button class="pill-btn" onclick="startSlideshow()">▶ Play Slideshow</button>
     </div>
     <div class="polaroid-grid" id="polaroid-grid"></div>
-    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back • ተመለሺ</button>
   </section>
 
   <!-- LIGHTBOX FOR MEMORIES -->
@@ -1412,184 +2116,336 @@
 
   <!-- SCREEN 5: FLOWERS -->
   <section class="screen" id="screen-flowers">
-    <h2 class="gold-script section-title">New year flowers for you</h2>
+    <h2 class="gold-title section-title">New Year Flowers for You</h2>
+    <p class="section-sub-pill">ለውዷ Blenushayeee እውነተኛ የሚመስሉ አበቦች እና ርችቶች ❀</p>
+
     <div class="flower-stage">
       <div class="flower-col">
-        <div class="note-card" onclick="burstHearts(event)">ቀኔ ምንም ቢደክመኝ፣ የአንቺ ፈገግታ ሁሉንም ያቀልልኛል።</div>
-        <div class="note-card" onclick="burstHearts(event)">አዲሱ ዓመት ምንም ቢያመጣ፣ ሁልጊዜም ምርጫዬ አንቺ ነሽ።</div>
-        <div class="note-card" onclick="burstHearts(event)">በአንቺ ምክንያት ሕይወቴ የበለጠ ደምቃለች።</div>
+        <div class="note-card" onclick="burstHearts(event)">
+          <div class="note-en">You are the calm in my days and the sweetest light of my world.</div>
+          <div class="note-am">የኔ ቆንጆ — የልቤ ሰላም እና የሕይወቴ ብርሃን ነሽ።</div>
+        </div>
+        <div class="note-card" onclick="burstHearts(event)">
+          <div class="note-en">In 2027 and every year after, my heart will always choose you.</div>
+          <div class="note-am">የኔ እንቁ — ሁልጊዜም እና በሁሉም ጊዜ ምርጫዬ አንቺ ነሽ።</div>
+        </div>
+        <div class="note-card" onclick="burstHearts(event)">
+          <div class="note-en">May wisdom, clarity, and grace crown every step of your law journey.</div>
+          <div class="note-am">በሕግ ትምህርትሽ ሁሉ ጥበብ፣ ማስተዋል እና ታላቅ ስኬት ይከተልሽ።</div>
+        </div>
       </div>
 
-      <div class="bouquet-box" onclick="burstHearts(event)" title="Tap the flowers ♡">
-        <svg viewBox="0 0 260 320" width="100%" height="100%">
-          <polygon points="48,132 212,132 152,292 108,292" fill="#e5c59b" stroke="#c39a6b" stroke-width="2" />
-          <polygon points="48,132 130,90 212,132" fill="#efd4ae" />
-          <ellipse cx="78" cy="112" rx="22" ry="11" fill="#4f772d" transform="rotate(-32 78 112)" />
-          <ellipse cx="182" cy="112" rx="22" ry="11" fill="#4f772d" transform="rotate(32 182 112)" />
-          <ellipse cx="130" cy="64" rx="14" ry="26" fill="#5e8c3a" />
-          <ellipse cx="95" cy="84" rx="12" ry="24" fill="#6a994e" transform="rotate(-24 95 84)" />
-          <ellipse cx="165" cy="84" rx="12" ry="24" fill="#6a994e" transform="rotate(24 165 84)" />
-          <circle cx="94" cy="120" r="24" fill="#ff758f" />
-          <circle cx="94" cy="120" r="15" fill="#ff4d6d" />
-          <circle cx="94" cy="120" r="7" fill="#c9184a" />
-          <circle cx="166" cy="118" r="25" fill="#ffd166" />
-          <circle cx="166" cy="118" r="13" fill="#7f4f24" />
-          <circle cx="130" cy="98" r="27" fill="#e63946" />
-          <circle cx="130" cy="98" r="17" fill="#c1121f" />
-          <circle cx="130" cy="98" r="8" fill="#780000" />
-          <circle cx="122" cy="142" r="20" fill="#ffb5a7" />
-          <circle cx="122" cy="142" r="10" fill="#f28482" />
-          <circle cx="152" cy="146" r="18" fill="#ffe5d9" />
-          <circle cx="152" cy="146" r="8" fill="#ffb4a2" />
-          <circle cx="72" cy="96" r="4" fill="#fff" />
-          <circle cx="188" cy="94" r="4" fill="#fff" />
-          <circle cx="112" cy="70" r="3.5" fill="#fff" />
-          <circle cx="150" cy="68" r="3.5" fill="#fff" />
-          <circle cx="100" cy="154" r="3.5" fill="#fff" />
-          <polygon points="62,154 130,210 198,154 152,292 108,292" fill="#f2d7b1" stroke="#cfa87a" stroke-width="1.5" />
-          <path d="M104,228 Q130,238 156,228 L152,244 Q130,252 108,244 Z" fill="#84a98c" />
-          <ellipse cx="112" cy="236" rx="18" ry="10" fill="#95b89c" transform="rotate(-14 112 236)" />
-          <ellipse cx="148" cy="236" rx="18" ry="10" fill="#95b89c" transform="rotate(14 148 236)" />
-          <circle cx="130" cy="236" r="7" fill="#6b9073" />
-          <path d="M126,242 L114,284 L124,280 L130,244 Z" fill="#84a98c" />
-          <path d="M134,242 L146,284 L136,280 L130,244 Z" fill="#84a98c" />
-        </svg>
+      <div class="bouquet-center-wrap">
+        <div class="bouquet-box" id="bouquet-box" onclick="grandFireworksShow(event)" title="Tap the bouquet for fireworks">
+          <div class="bouquet-aura"></div>
+          <span class="bouquet-sparkle" style="top:12%;left:14%;font-size:16px;animation-delay:0s;">✦</span>
+          <span class="bouquet-sparkle" style="top:10%;right:16%;font-size:14px;animation-delay:0.7s;">✧</span>
+          <span class="bouquet-sparkle" style="top:38%;left:3%;font-size:15px;animation-delay:1.1s;">✦</span>
+          <span class="bouquet-sparkle" style="top:42%;right:4%;font-size:15px;animation-delay:0.4s;">✦</span>
+          <span class="bouquet-sparkle" style="bottom:28%;left:10%;font-size:13px;animation-delay:1.4s;">✧</span>
+          <span class="bouquet-sparkle" style="bottom:24%;right:12%;font-size:13px;animation-delay:0.9s;">✦</span>
+
+          <img
+            id="bouquet-real-img"
+            class="bouquet-real-img"
+            src="media/bouquet.png"
+            alt="Luxury realistic rose and peony bouquet for Blenushayeee"
+          />
+
+          <!-- Fallback if media/bouquet.png is missing locally -->
+          <svg id="bouquet-svg-fallback" class="bouquet-svg-fallback" viewBox="0 0 260 320">
+            <polygon points="44,132 216,132 154,292 106,292" fill="#f7dfe5" stroke="#d4a038" stroke-width="2"/>
+            <polygon points="44,132 130,84 216,132" fill="#fff0f3" stroke="#e8b4b8" stroke-width="1.2"/>
+            <ellipse cx="76" cy="112" rx="22" ry="11" fill="#4f772d" transform="rotate(-32 76 112)"/>
+            <ellipse cx="184" cy="112" rx="22" ry="11" fill="#4f772d" transform="rotate(32 184 112)"/>
+            <ellipse cx="130" cy="60" rx="14" ry="26" fill="#5e8c3a"/>
+            <circle cx="92" cy="120" r="24" fill="#ff8fab"/>
+            <circle cx="168" cy="118" r="25" fill="#ffe18c"/>
+            <circle cx="130" cy="96" r="28" fill="#d92652"/>
+            <circle cx="118" cy="142" r="21" fill="#ffc2d1"/>
+            <circle cx="150" cy="146" r="19" fill="#fff0f3"/>
+            <polygon points="58,154 130,214 202,154 154,292 106,292" fill="#f8dce3" stroke="#d4a038" stroke-width="1.8"/>
+            <path d="M100,226 Q130,238 160,226 L154,244 Q130,254 106,244 Z" fill="#c9234b"/>
+            <ellipse cx="110" cy="236" rx="20" ry="11" fill="#e03e66" transform="rotate(-14 110 236)"/>
+            <ellipse cx="150" cy="236" rx="20" ry="11" fill="#e03e66" transform="rotate(14 150 236)"/>
+            <circle cx="130" cy="236" r="7.5" fill="#f4d06f"/>
+          </svg>
+
+          <!-- 6 Mini Gold-Rimmed Photos Nestled Right on the Blooms -->
+          <div class="bouquet-pins-layer" id="bouquet-pins-layer"></div>
+        </div>
+
+        <p class="bouquet-hint">አበቦቹ ላይ ያሉትን ፎቶዎች ነካ አድርጊያቸው • Tap any photo on the flowers ♡</p>
+        <button class="firework-boost-btn" onclick="grandFireworksShow(event)">🎆 ብዙ ርችት • Launch Fireworks ✨</button>
       </div>
 
       <div class="flower-col">
-        <div class="note-card" onclick="burstHearts(event)">Even the smallest moments with you mean the world to me.</div>
-        <div class="note-card" onclick="burstHearts(event)">ድምፅሽን ስሰማ ብቻ ልቤ ሰላም ያገኛል—የልቤ ማረፊያ።</div>
-        <div class="note-card" onclick="burstHearts(event)">Here’s to loving you even more in 2027 and beyond. ♡</div>
+        <div class="note-card" onclick="burstHearts(event)">
+          <div class="note-en">Just hearing your voice brings my heart a peace nothing else can replace.</div>
+          <div class="note-am">የኔ የጸሎቴ ምላሽ — ድምጽሽን ስሰማ ብቻ ልቤ ያርፋል።</div>
+        </div>
+        <div class="note-card" onclick="burstHearts(event)">
+          <div class="note-en">Every quiet moment we share is a treasure I keep safely in my heart.</div>
+          <div class="note-am">የኔ ደስታዬ — አብረን የምናሳልፈው እያንዳንዱ ሰከንድ ውድ ነው።</div>
+        </div>
+        <div class="note-card" onclick="burstHearts(event)">
+          <div class="note-en">May 2027 bring you answered prayers, gentle days, and endless love.</div>
+          <div class="note-am">የመኖሬ ትርጉም — 2027 የምኞትሽ መፈጸሚያ ዓመት ይሁንልሽ።</div>
+        </div>
       </div>
     </div>
-    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back • ተመለሺ</button>
   </section>
 
   <!-- SCREEN 6: OUR SONG -->
   <section class="screen" id="screen-song">
-    <h2 class="gold-script section-title">Our song for the new year</h2>
-    <div class="song-shell">
+    <h2 class="gold-title section-title">Our Song for 2027</h2>
+    <p class="section-sub-pill">ለሁለታችን ፍቅር የተዘጋጀ ♫</p>
+
+    <div class="song-shell ornate-card">
+      <svg class="corner-orn tl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn tr" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn bl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn br" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+
       <div class="song-top">
         <div class="album-cover" id="album-cover">
-          <span style="font-size:2rem;">♫</span>
-          <span style="font-size:0.78rem;color:#c7cde8;">Our Melody</span>
+          <span style="font-size:2rem;color:#ffd6e0;">♫</span>
+          <span style="font-size:0.78rem;color:#f4d06f;font-weight:600;">Our Melody</span>
         </div>
         <div class="play-mv-wrap">
-          <button class="play-circle" id="music-toggle-btn" onclick="toggleMusicBox()" aria-label="Play music">▶</button>
+          <button class="play-circle" id="music-toggle-btn" onclick="toggleMusicBox()" aria-label="Play melody">▶</button>
           <span class="play-caption" id="music-label">Play Melody</span>
         </div>
       </div>
 
-      <div class="song-heading">Our special song</div>
-      <div class="song-sub">MADE JUST FOR YOU ♡</div>
+      <div class="song-heading">Our Special Song</div>
+      <div class="song-sub">MADE FOR BLENUSHAYEEE ♡</div>
 
       <div class="video-frame">
         <video id="our-video" controls playsinline preload="metadata"></video>
         <div class="video-fallback" id="video-fallback">
-          <div style="font-size:2.1rem;">♡ 2027 ♡</div>
-          <div style="font-family:'Great Vibes',cursive;font-size:1.7rem;">Natty &amp; Blenyee</div>
-          <div style="font-size:0.82rem;color:#d8ddf5;">Tap "Play Melody" above to listen to our music box tune ✨</div>
+          <div style="font-size:1.8rem;">❀ 2027 ❀</div>
+          <div style="font-family:var(--font-title);font-size:1.25rem;font-weight:700;">Natty &amp; Blenushayeee</div>
+          <div style="font-size:0.82rem;color:#ffd6e0;">Tap "Play Melody" above to listen ✨</div>
         </div>
       </div>
 
-      <p class="song-footer">This one is for us ♡</p>
+      <p class="amharic-subtitle" style="font-size:0.84rem;">ይህ ለሁለታችን ነው — የኔ ሁሉ ነገሬ ♡</p>
     </div>
-    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back • ተመለሺ</button>
   </section>
 
-  <!-- SCREEN 7: LOVE JAR -->
+  <!-- SCREEN 7: LOVE JAR (Clear Readable Fonts + Bilingual + Luxurious Decorations) -->
   <section class="screen" id="screen-jar">
-    <h2 class="gold-script section-title">Jar of love notes</h2>
-    <p class="memories-sub">Tap the jar whenever you want a reminder of how much you mean to me</p>
+    <h2 class="gold-title section-title">Jar of Love &amp; Wishes</h2>
+    <p class="section-sub-pill">የኔ ቆንጆ — ማሰሮውን ነካ አድርጊውና የፍቅር ማስታወሻ አውጪ ♡</p>
 
     <div class="jar-stage">
-      <div class="jar-wrap" id="love-jar-btn" onclick="pullJarNote(event)" role="button" tabindex="0" aria-label="Pull a love note">
-        <svg viewBox="0 0 180 220" width="100%" height="100%">
-          <!-- Cork / Gold lid -->
-          <rect x="46" y="10" width="88" height="22" rx="7" fill="url(#lidGrad)" stroke="#9e7424" stroke-width="2" />
-          <rect x="54" y="32" width="72" height="10" rx="3" fill="#c9922c" />
+      <div class="jar-wrap" id="love-jar-btn" onclick="pullJarNote(event)" role="button" tabindex="0" aria-label="Open a love note">
+        <svg viewBox="0 0 200 230" width="100%" height="100%">
           <defs>
             <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#d4a038" />
-              <stop offset="50%" stop-color="#fff1b8" />
-              <stop offset="100%" stop-color="#b88422" />
+              <stop offset="0%" stop-color="#c99432"/>
+              <stop offset="45%" stop-color="#fff4c9"/>
+              <stop offset="100%" stop-color="#a8731e"/>
+            </linearGradient>
+            <linearGradient id="glassTint" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,214,224,0.28)"/>
+              <stop offset="50%" stop-color="rgba(255,250,240,0.10)"/>
+              <stop offset="100%" stop-color="rgba(244,208,111,0.22)"/>
             </linearGradient>
           </defs>
-          <!-- Glass body -->
-          <path d="M46,44 L134,44 C150,44 160,58 160,76 L160,180 C160,198 146,210 128,210 L52,210 C34,210 20,198 20,180 L20,76 C20,58 30,44 46,44 Z"
-                fill="rgba(255,250,235,0.12)" stroke="rgba(244,208,111,0.75)" stroke-width="3" />
-          <!-- Glass shine -->
-          <path d="M36,72 L36,174" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round" />
-          <!-- Rolled notes & glowing hearts inside -->
-          <rect x="44" y="156" width="38" height="14" rx="5" fill="#ff758f" transform="rotate(-14 63 163)" />
-          <rect x="86" y="160" width="42" height="14" rx="5" fill="#ffd166" transform="rotate(12 107 167)" />
-          <rect x="64" y="138" width="44" height="14" rx="5" fill="#ffadad" transform="rotate(-5 86 145)" />
-          <rect x="102" y="132" width="36" height="14" rx="5" fill="#72efdd" transform="rotate(24 120 139)" />
-          <rect x="42" y="128" width="38" height="14" rx="5" fill="#c77dff" transform="rotate(18 61 135)" />
-          <rect x="66" y="114" width="44" height="14" rx="5" fill="#fff1b8" transform="rotate(-12 88 121)" />
-          <text x="58" y="102" fill="#ff758f" font-size="20">♥</text>
-          <text x="104" y="96" fill="#ffd166" font-size="18">♥</text>
-          <text x="82" y="80" fill="#ff4d6d" font-size="16">✦</text>
-          <!-- Ribbon around neck -->
-          <rect x="48" y="42" width="84" height="9" rx="4" fill="#e63946" />
-          <circle cx="90" cy="46" r="6" fill="#f4d06f" />
+          <!-- Floating sparkles around jar -->
+          <text x="16" y="64" fill="#ffe8a3" font-size="16">✦</text>
+          <text x="172" y="84" fill="#ff8fab" font-size="15">❀</text>
+          <text x="168" y="168" fill="#ffe8a3" font-size="14">✦</text>
+          <text x="14" y="160" fill="#ffc2d1" font-size="14">♥</text>
+
+          <!-- Crowned Lid -->
+          <rect x="56" y="14" width="88" height="22" rx="8" fill="url(#lidGrad)" stroke="#9e6d1a" stroke-width="2"/>
+          <rect x="64" y="36" width="72" height="10" rx="3" fill="#c9922c"/>
+
+          <!-- Crystal Jar Body -->
+          <path d="M56,48 L144,48 C160,48 172,62 172,82 L172,184 C172,202 158,214 138,214 L62,214 C42,214 28,202 28,184 L28,82 C28,62 40,48 56,48 Z"
+                fill="url(#glassTint)" stroke="url(#lidGrad)" stroke-width="3.2"/>
+
+          <!-- Pearl dots on lid rim -->
+          <circle cx="64" cy="25" r="2.2" fill="#fff"/>
+          <circle cx="82" cy="25" r="2.2" fill="#fff"/>
+          <circle cx="100" cy="25" r="2.2" fill="#fff"/>
+          <circle cx="118" cy="25" r="2.2" fill="#fff"/>
+          <circle cx="136" cy="25" r="2.2" fill="#fff"/>
+
+          <!-- Glass highlight -->
+          <path d="M44,78 L44,178" stroke="rgba(255,255,255,0.34)" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Rolled Love Notes Inside -->
+          <rect x="50" y="164" width="42" height="15" rx="6" fill="#ff8fab" transform="rotate(-12 71 171)"/>
+          <rect x="96" y="168" width="44" height="15" rx="6" fill="#ffd166" transform="rotate(10 118 175)"/>
+          <rect x="72" y="144" width="48" height="15" rx="6" fill="#ffc2d1" transform="rotate(-5 96 151)"/>
+          <rect x="114" y="134" width="38" height="15" rx="6" fill="#e0aaff" transform="rotate(22 133 141)"/>
+          <rect x="46" y="130" width="40" height="15" rx="6" fill="#f7cad0" transform="rotate(18 66 137)"/>
+          <rect x="74" y="116" width="46" height="15" rx="6" fill="#fff1b8" transform="rotate(-11 97 123)"/>
+          <text x="64" y="102" fill="#ff758f" font-size="22">♥</text>
+          <text x="112" y="96" fill="#ffd166" font-size="18">♥</text>
+          <text x="90" y="80" fill="#ff4d79" font-size="16">✦</text>
+
+          <!-- Silk Ribbon Bow on Jar Neck -->
+          <rect x="56" y="45" width="88" height="10" rx="4" fill="#c9234b"/>
+          <ellipse cx="82" cy="51" rx="14" ry="8" fill="#e03e66" transform="rotate(-14 82 51)"/>
+          <ellipse cx="118" cy="51" rx="14" ry="8" fill="#e03e66" transform="rotate(14 118 51)"/>
+          <circle cx="100" cy="50" r="6" fill="#f4d06f" stroke="#fff4c9" stroke-width="1"/>
+          <path d="M96,55 L88,78 L95,74 L100,56 Z" fill="#c9234b"/>
+          <path d="M104,55 L112,78 L105,74 L100,56 Z" fill="#c9234b"/>
+
+          <!-- Small Rosebuds at Bottom -->
+          <circle cx="48" cy="212" r="8" fill="#ff8fab"/>
+          <circle cx="60" cy="216" r="6" fill="#fff0f3"/>
+          <circle cx="152" cy="212" r="8" fill="#ff8fab"/>
+          <circle cx="140" cy="216" r="6" fill="#ffd166"/>
         </svg>
       </div>
 
-      <div class="jar-note-paper" id="jar-note-card">
-        <div class="jar-tag" id="jar-tag">TAP THE JAR ♡</div>
-        <div class="jar-text-en" id="jar-text-en">Every note inside is a little piece of my heart for you.</div>
-        <div class="jar-text-am" id="jar-text-am">ማሰሮውን ነካ አድርጊውና የፍቅር ማስታወሻ አውጪ ✨</div>
+      <div class="jar-note-paper ornate-card" id="jar-note-card">
+        <svg class="corner-orn tl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+        <svg class="corner-orn tr" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+        <svg class="corner-orn bl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+        <svg class="corner-orn br" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+
+        <div class="jar-tag" id="jar-tag">TAP THE JAR • ማሰሮውን ነካ አድርጊው</div>
+        <div class="jar-text-en" id="jar-text-en">Every note inside holds a sincere wish, admiration, and deep love written just for you, Blenushayeee.</div>
+        <div class="ornate-divider dark">❀</div>
+        <div class="jar-text-am" id="jar-text-am">የኔ ቆንጆ — እያንዳንዱ ማስታወሻ ከልቤ የመነጨ የፍቅርና የ2027 ምኞት ነው።</div>
       </div>
 
       <div class="memories-actions" style="margin-bottom:0;">
-        <button class="pill-btn" onclick="pullJarNote(event)">✨ Pull Another Note</button>
+        <button class="pill-btn" onclick="pullJarNote(event)">✨ Open Another Note • ሌላ አውጪ</button>
       </div>
-      <div class="jar-counter" id="jar-counter">0 / 12 notes opened</div>
+      <div class="jar-counter" id="jar-counter">0 / 14 notes opened</div>
     </div>
 
-    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back • ተመለሺ</button>
   </section>
 
-  <!-- SCREEN 8: 2027 WISHES & SCRATCH CARD -->
+  <!-- SCREEN 8: 2027 WISHES & PROMISE CARD -->
   <section class="screen" id="screen-wishes">
-    <h2 class="gold-script section-title">2027 Wishes &amp; Surprise</h2>
+    <h2 class="gold-title section-title">2027 Wishes &amp; Gift</h2>
+    <p class="section-sub-pill">የ2027 ምኞቶችሽ እና ልዩ የፍቅር ቃል ኪዳን ✨</p>
 
     <div class="wishes-grid">
-      <!-- Golden Scratch-Off Voucher -->
-      <div class="glass-card">
-        <div class="card-kicker">SECRET NEW YEAR TICKET</div>
-        <h3 class="card-h3">Scratch to Reveal Your 2027 Gift ✨</h3>
+      <!-- Golden Scratch-Off Promise -->
+      <div class="glass-card ornate-card">
+        <svg class="corner-orn tl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+        <svg class="corner-orn tr" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+
+        <div class="card-kicker">⚖ SEALED 2027 PROMISE</div>
+        <h3 class="card-h3">Scratch to Reveal Your Gift ✨</h3>
+        <p class="card-h3-am">ወርቃማውን ካርድ በጣትሽ ፍቀሽ ስጦታሽን እዪው</p>
+
         <div class="scratch-wrap" id="scratch-wrap">
           <div class="scratch-secret">
-            <strong>🎟️ Golden Date Pass — 2027</strong>
-            <span>Good for 1 Dream Date + Your Favorite Treat, Anytime You Choose!</span>
-            <span>የፈለግሽው ቀን የሚያምር ዴትና የምትወጂው ግብዣ — ከናቲ ♡</span>
+            <strong>❀ A Special Day Just for You ❀</strong>
+            <span>Your favorite place, your favorite meal, and my undivided heart — whenever you choose in 2027.</span>
+            <span style="color:#8f1d38;font-weight:700;">የፈለግሽው ቀን የሚያምር ዴትና ግብዣ — ከናቲ ♡</span>
           </div>
           <canvas id="scratch-canvas"></canvas>
         </div>
-        <div class="scratch-hint" id="scratch-hint">Rub the gold foil with your finger 👆</div>
+        <div class="scratch-hint" id="scratch-hint">Gently rub the gold foil with your finger 👆</div>
       </div>
 
       <!-- Sky Lantern Wish Maker -->
-      <div class="glass-card">
-        <div class="card-kicker">MAKE A 2027 WISH</div>
+      <div class="glass-card ornate-card">
+        <svg class="corner-orn tl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+        <svg class="corner-orn tr" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+
+        <div class="card-kicker">MAKE A 2027 WISH • ምኞትሽን ጻፊ</div>
         <h3 class="card-h3">Release a Sky Lantern 🏮</h3>
         <div class="wish-input-row">
-          <input class="wish-input" id="wish-input" type="text" maxlength="46" placeholder="Write our 2027 wish..." />
+          <input class="wish-input" id="wish-input" type="text" maxlength="46" placeholder="Write your 2027 wish / ምኞትሽ..." />
           <button class="pill-btn" onclick="releaseWishLantern()">Release ✨</button>
         </div>
         <div class="wish-chips">
-          <button class="wish-chip" onclick="presetWish('More laughter together ♡')">More laughter ♡</button>
-          <button class="wish-chip" onclick="presetWish('ሰላምና ደስታ ለሁለታችን ✨')">ሰላምና ደስታ ✨</button>
-          <button class="wish-chip" onclick="presetWish('Straight A’s &amp; success 🎓')">Success in 2027 🎓</button>
-          <button class="wish-chip" onclick="presetWish('Forever side by side ❤️')">Forever us ❤️</button>
+          <button class="wish-chip" onclick="presetWish('ሰላምና ደስታ ለሁለታችን ♡')">ሰላምና ደስታ ♡</button>
+          <button class="wish-chip" onclick="presetWish('Brilliant Law Success in 2027 ⚖')">Law Success ⚖</button>
+          <button class="wish-chip" onclick="presetWish('Every dream coming true ✨')">Dreams Come True ✨</button>
+          <button class="wish-chip" onclick="presetWish('እስከ ዘላለም አብረን ❤️')">እስከ ዘላለም አብረን ❤️</button>
         </div>
         <div class="lantern-count-msg" id="lantern-count-msg"></div>
       </div>
     </div>
 
-    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back • ተመለሺ</button>
+  </section>
+
+  <!-- SCREEN 9: OFFICIAL 2027 DECREE OF LOVE (Law Student Tribute) -->
+  <section class="screen" id="screen-decree">
+    <h2 class="gold-title section-title">Official 2027 Decree</h2>
+    <p class="section-sub-pill">ለሕግ ተማሪዋ Blenushayeee የተዘጋጀ የክብርና የፍቅር ሰነድ ⚖</p>
+
+    <div class="decree-card ornate-card">
+      <svg class="corner-orn tl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn tr" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn bl" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+      <svg class="corner-orn br" viewBox="0 0 26 26"><use href="#gold-corner"/></svg>
+
+      <svg viewBox="0 0 64 64" width="52" height="52" style="margin:0 auto;"><use href="#justice-scales"/></svg>
+      <div class="decree-kicker">SUPREME COURT OF MY HEART • CASE NO. 2027-LOVE</div>
+      <div class="decree-title">Decree of Unconditional Love</div>
+      <div class="decree-title-am">የማይሻር የፍቅር እና የ2027 በረከት ሰነድ</div>
+
+      <div class="ornate-divider dark">❀ ⚖ ❀</div>
+
+      <div class="petname-box-light" style="font-size:0.86rem;margin:8px 0 12px;">
+        <strong>Honoring:</strong> የኔ ቆንጆ • የኔ Blenushayeee • የኔ እንቁ • የኔ የጸሎቴ ምላሽ • የኔ ደስታዬ • የመኖሬ ትርጉም • የኔ ሁሉ ነገሬ
+      </div>
+
+      <div class="article-list">
+        <div class="article-item">
+          <div class="article-head">Article I — Verdict of the Heart (የልብ ፍርድ)</div>
+          <div class="article-en">It is hereby affirmed, beyond any shadow of doubt, that Blenushayeee is cherished, respected, and deeply loved today, throughout 2027, and beyond.</div>
+          <div class="article-am">ያለ ምንም ጥርጥር Blenushayeee በልቤ ውስጥ ልዩ ስፍራ ያላት፣ የምትከበር እና ከልብ የምትወደድ መሆኗ ጸድቋል።</div>
+        </div>
+
+        <div class="article-item">
+          <div class="article-head">Article II — Tribute to a Brilliant Law Student (ለሕግ ተማሪዋ ክብር)</div>
+          <div class="article-en">Recognizing her sharp intellect, patience, and perseverance, may 2027 reward her study nights with top grades, wisdom, and a remarkable future in law.</div>
+          <div class="article-am">ጥንካሬሽን፣ ማስተዋልሽን እና ትጋትሽን እያደነቅሁ፣ 2027 በሕግ ትምህርትሽ የላቀ ውጤት፣ ጥበብና ታላቅ ስኬት ያጎናጽፍሽ።</div>
+        </div>
+
+        <div class="article-item">
+          <div class="article-head">Article III — Binding Promise for 2027 (የ2027 ቃል ኪዳን)</div>
+          <div class="article-en">I promise to be your safe place, your steady supporter, and the person who prays for your peace, joy, and dreams in every season.</div>
+          <div class="article-am">በእያንዳንዱ ጊዜ ሰላምሽን፣ ደስታሽን እና ሕልምሽን እየተመኘሁ ሁልጊዜም ከጎንሽ በታማኝነት እንደምቆም ቃል እገባለሁ።</div>
+        </div>
+
+        <div class="article-item">
+          <div class="article-head">Article IV — Effective Date &amp; Duration (የጸናበት ጊዜ)</div>
+          <div class="article-en">Effective January 1, 2027, remaining permanently in full force with no expiration date.</div>
+          <div class="article-am">ከJanuary 1, 2027 ጀምሮ ያለ ምንም የጊዜ ገደብ ሁልጊዜም ጸንቶ ይኖራል።</div>
+        </div>
+      </div>
+
+      <div class="decree-seal-row">
+        <div class="sig-block">
+          <div>Signed with deepest love &amp; respect,</div>
+          <div class="sig-name">Natty (ናቲ) ♡</div>
+          <div style="font-size:0.74rem;color:#734252;">January 1, 2027</div>
+        </div>
+        <div class="gold-wax-badge" onclick="celebrateNow(event)" style="cursor:pointer;" title="Tap to seal with petals!">
+          <span>SEALED</span>
+          <span style="font-size:0.9rem;">♥</span>
+          <span>2027</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <button class="pill-btn" onclick="celebrateNow(event)">🌸 Celebrate This Decree</button>
+    </div>
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back • ተመለሺ</button>
   </section>
 
   <script>
@@ -1598,92 +2454,132 @@
        ============================================================== */
     const CONFIG = {
       memories: [
-        { src: 'media/photo1.jpg',  caption: 'Memory no. 1 ♡' },
-        { src: 'media/photo2.jpg',  caption: 'Memory no. 2 ♡' },
-        { src: 'media/photo3.jpg',  caption: 'Memory no. 3 ♡' },
-        { src: 'media/photo4.jpg',  caption: 'Memory no. 4 ♡' },
-        { src: 'media/photo5.jpg',  caption: 'Memory no. 5 ♡' },
-        { src: 'media/photo6.jpg',  caption: 'Memory no. 6 ♡' },
-        { src: 'media/photo7.jpg',  caption: 'Memory no. 7 ♡' },
-        { src: 'media/photo8.jpg',  caption: 'Memory no. 8 ♡' },
-        { src: 'media/photo9.jpg',  caption: 'Memory no. 9 ♡' },
-        { src: 'media/photo10.jpg', caption: 'Memory no. 10 ♡' }
+        { src: 'media/photo1.jpg',  caption: 'Memory no. 1 • ትዝታ 1 ♡' },
+        { src: 'media/photo2.jpg',  caption: 'Memory no. 2 • ትዝታ 2 ♡' },
+        { src: 'media/photo3.jpg',  caption: 'Memory no. 3 • ትዝታ 3 ♡' },
+        { src: 'media/photo4.jpg',  caption: 'Memory no. 4 • ትዝታ 4 ♡' },
+        { src: 'media/photo5.jpg',  caption: 'Memory no. 5 • ትዝታ 5 ♡' },
+        { src: 'media/photo6.jpg',  caption: 'Memory no. 6 • ትዝታ 6 ♡' },
+        { src: 'media/photo7.jpg',  caption: 'Memory no. 7 • ትዝታ 7 ♡' },
+        { src: 'media/photo8.jpg',  caption: 'Memory no. 8 • ትዝታ 8 ♡' },
+        { src: 'media/photo9.jpg',  caption: 'Memory no. 9 • ትዝታ 9 ♡' },
+        { src: 'media/photo10.jpg', caption: 'Memory no. 10 • ትዝታ 10 ♡' }
+      ],
+      bouquetImage: 'media/bouquet.png',
+      /* Muse: Swap in her 6 clearest solo photos from Blen_NewYear_2027 (e.g. media/blen1.jpg..blen6.jpg) if desired */
+      bouquetPhotos: [
+        { src: 'media/blen1.jpg', caption: 'የኔ ቆንጆ ♡',         x: 24, y: 34, rot: -6, delay: 0.0 },
+        { src: 'media/blen2.jpg', caption: 'የኔ Blenushayeee ♡', x: 39, y: 23, rot: 4,  delay: 0.4 },
+        { src: 'media/blen3.jpg', caption: 'የኔ እንቁ ♡',         x: 61, y: 24, rot: -4, delay: 0.8 },
+        { src: 'media/blen4.jpg', caption: 'የኔ የጸሎቴ ምላሽ ♡',    x: 43, y: 40, rot: 5,  delay: 1.2 },
+        { src: 'media/blen5.jpg', caption: 'የኔ ደስታዬ ♡',        x: 58, y: 41, rot: -5, delay: 1.6 },
+        { src: 'media/blen6.jpg', caption: 'የመኖሬ ትርጉም ♡',      x: 71, y: 30, rot: 6,  delay: 2.0 }
       ],
       videoSrc: 'media/video.mp4',
       albumCoverSrc: ''
     };
 
-    /* 12 Bilingual Love Jar Notes */
+    /* 14 Sincere, Heartfelt Bilingual Love Notes (English + Amharic, zero errors) */
     const LOVE_NOTES = [
       {
-        tag: 'OPEN WHEN YOU MISS ME',
-        en: 'Close your eyes for three seconds—I’m probably already thinking about you right now.',
-        am: 'ዓይንሽን ለሦስት ሰከንድ ጨፍኚ—ልክ አሁን እኔም ስለ አንቺ እያሰብኩ ነው።'
+        tag: 'የኔ ቆንጆ • MY LOVE',
+        en: 'May 2027 wrap you in deep peace, fill your days with genuine smiles, and bring every dream in your heart closer to reality.',
+        am: 'የኔ ቆንጆ — 2027 ሰላምን፣ እውነተኛ ደስታን እና የልብሽን ምኞት ሁሉ የሚፈጽምልሽ ዓመት ይሁንልሽ።'
       },
       {
-        tag: 'MY FAVORITE SOUND',
-        en: 'Hearing your laugh can flip my entire day from exhausting to unforgettable.',
-        am: 'የአንቺ ሳቅ ብቻ የደከመ ቀኔን ወደ ደስታ ይቀይረዋል።'
+        tag: 'የኔ Blenushayeee',
+        en: 'Out of every blessing this past year gave me, loving you and being loved by you remains the most precious gift of all.',
+        am: 'የኔ Blenushayeee — ካለፈው ዓመት በረከቶች ሁሉ አንቺን ማግኘቴ ትልቁ ስጦታዬ ነው።'
       },
       {
-        tag: '2027 PROMISE',
-        en: 'No matter how busy university or life gets, I will always make time for you.',
-        am: 'ትምህርትና ሕይወት ምንም ቢበዛብን፣ ለአንቺ ሁልጊዜ ጊዜ አለኝ።'
+        tag: 'የኔ እንቁ • MY TREASURE',
+        en: 'You shine with grace, kindness, and quiet strength. Never forget how rare and valuable you truly are.',
+        am: 'የኔ እንቁ — ውበትሽ፣ ደግነትሽ እና ጥንካሬሽ ልዩ ነው፤ ለእኔ ከሁሉም በላይ ውድ ነሽ።'
       },
       {
-        tag: 'PLAYFUL TRUCE ⚽',
-        en: 'I love you so much that I won’t even tease you about Manchester United… today 😉',
-        am: 'በጣም ስለምወድሽ ዛሬ ስለ ማንችስተር ዩናይትድ አላሾፍብሽም 😉❤️'
+        tag: 'የኔ የጸሎቴ ምላሽ',
+        en: 'Having you in my life feels like an answered prayer — calm, warm, safe, and exactly where my heart belongs.',
+        am: 'የኔ የጸሎቴ ምላሽ — በሕይወቴ ውስጥ መኖርሽ ሁልጊዜም ምስጋና የሚያሰኝ ትልቅ በረከት ነው።'
+      },
+      {
+        tag: 'የኔ ደስታዬ • MY JOY',
+        en: 'Even on the simplest days, your presence turns ordinary moments into my favorite memories.',
+        am: 'የኔ ደስታዬ — ተራ የሆኑ ቀኖቼን እንኳ አንቺ ስትኖሪባቸው ወደ ውብ ትዝታ ይቀየራሉ።'
+      },
+      {
+        tag: 'የመኖሬ ትርጉም',
+        en: 'Every dream I chase feels brighter and more meaningful because I get to walk toward the future with you.',
+        am: 'የመኖሬ ትርጉም — ስለ ወደፊት ሕይወቴ ሳስብ ሁልጊዜም ከጎኔ የማይሽ አንቺን ነው።'
+      },
+      {
+        tag: 'የኔ ሁሉ ነገሬ',
+        en: 'In every season and every chapter, my heart stays steady in one promise: I choose you, today and always.',
+        am: 'የኔ ሁሉ ነገሬ — በሁሉም ጊዜ እና ሁኔታ ውስጥ ምርጫዬ አንቺ ነሽ፤ እስከ ዘላለም ከጎንሽ ነኝ።'
+      },
+      {
+        tag: '⚖ FUTURE ADVOCATE',
+        en: 'I am so proud of the brilliant law student you are. May wisdom, focus, and clarity guide you through every exam and case.',
+        am: 'እንደ ጎበዝ የሕግ ተማሪ በትጋትሽ በጣም እኮራብሻለሁ፤ በእያንዳንዱ ፈተናሽ እና ጥረትሽ ታላቅ ስኬት ይሁንልሽ።'
+      },
+      {
+        tag: '⚖ WISDOM & JUSTICE',
+        en: 'May your voice always carry truth, courage, and grace — becoming an inspiring pillar of justice in the years ahead.',
+        am: 'የነገዋ ጠበቃና የፍትሕ ኮከብ እንድትሆኚ መንገድሽ ሁሉ በጥበብና በስኬት ይብራ።'
       },
       {
         tag: 'MY SAFE PLACE',
-        en: 'With you, I don’t have to pretend or hurry—just being beside you feels like home.',
-        am: 'ከአንቺ ጋር ስሆን ልቤ ሙሉ ሰላም ያገኛል—የልቤ ማረፊያ ነሽ።'
+        en: 'With you, my heart finds true rest. Thank you for loving me with such tenderness and understanding.',
+        am: 'የልቤ ማረፊያ — ከአንቺ ጋር ስሆን ነፍሴ ሙሉ ሰላም ታገኛለች፤ ስለ ፍቅርሽ ሁሉ አመሰግናለሁ።'
       },
       {
-        tag: 'SO PROUD OF YOU',
-        en: 'I admire your kindness, your effort, and the way you shine every single day.',
-        am: 'ጥንካሬሽን፣ ደግነትሽን እና በየቀኑ የምታበሪበትን መንገድ በጣም አደንቃለሁ።'
+        tag: 'WHEN YOU NEED REST',
+        en: 'Take a gentle breath, my love. You are doing wonderfully, you are deeply cherished, and I am always cheering for you.',
+        am: 'እረፍት ውሰጂ የኔ ቆንጆ — በጣም ጎበዝ ነሽ፤ ድካምሽ ሁሉ በስኬትና በደስታ ይካሳል።'
       },
       {
-        tag: 'ONE YEAR & COUNTING',
-        en: 'Our first year together was already my favorite chapter—2027 is going to be even better.',
-        am: 'አብረን ያሳለፍነው አንድ ዓመት ምርጡ ጊዜዬ ነው፤ 2027 ደግሞ የበለጠ ያምራል።'
+        tag: 'OUR NEXT CHAPTER',
+        en: 'Our first year together was unforgettable, and I cannot wait to create even more beautiful memories with you in 2027.',
+        am: 'አብረን ያሳለፍነው አንድ ዓመት የማይረሳ ነው፤ 2027 ደግሞ የበለጠ ውብ ትዝታ የምንፈጥርበት ይሁንልን።'
       },
       {
-        tag: 'OPEN WHEN YOU ARE TIRED',
-        en: 'Take a deep breath, my love. You are doing amazing, and I’m cheering for you always.',
-        am: 'እረፍት ውሰጂ የኔ ቆንጆ—በጣም ጎበዝ ነሽ፣ ሁልጊዜም ከጎንሽ ነኝ።'
+        tag: 'NEW BEGINNINGS',
+        en: 'May every sunrise in 2027 bring you fresh hope, radiant health, abundant blessings, and endless reasons to smile.',
+        am: 'በ2027 እያንዳንዱ ንጋት አዲስ ተስፋ፣ ጤና፣ በረከት እና የማያቋርጥ ፈገግታ ያምጣልሽ።'
       },
       {
-        tag: 'LITTLE THINGS',
-        en: 'Even our random conversations and silly moments mean everything to me.',
-        am: 'ትናንሾቹ ጨዋታዎቻችንና ሳቃችን እንኳ ለእኔ ትልቅ ዋጋ አላቸው።'
-      },
-      {
-        tag: 'SOUL LANGUAGE',
-        en: 'Even when we disagree, my heart never stops choosing you.',
-        am: 'አንዳንዴ ብንጋጭም እንኳ፣ አንቺ የነፍሴ ቋንቋ ነሽ—ሁሌም ምርጫዬ አንቺ ነሽ።'
-      },
-      {
-        tag: 'MORNING SUNSHINE',
-        en: 'Every sunrise feels brighter just knowing you are in my life.',
-        am: 'አንቺ በሕይወቴ ውስጥ ስላለሽ እያንዳንዱ ንጋት የበለጠ ያምራል።'
-      },
-      {
-        tag: 'FOREVER NOTE',
-        en: 'Thank you for loving me the way you do, Blenyee. Happy New Year 2027! ♡',
-        am: 'ስለ ፍቅርሽ ሁሉ አመሰግናለሁ ብሌንዬ። መልካም አዲስ ዓመት 2027! ♡'
+        tag: 'FOREVER GRATEFUL',
+        en: 'Thank you for being you, Blenushayeee. Loving you is the sweetest part of my life. Happy New Year 2027! ♡',
+        am: 'ስለ ሁሉም ነገር አመሰግናለሁ Blenushayeee። ከልቤ እወድሻለሁ — መልካም አዲስ ዓመት 2027! ♡'
       }
     ];
 
     /* Build Top Fairy Lights */
     const lightsBar = document.getElementById('lights-bar');
-    const bulbCount = Math.max(14, Math.floor(window.innerWidth / 44));
+    const bulbCount = Math.max(14, Math.floor(window.innerWidth / 42));
     for (let i = 0; i < bulbCount; i++) {
       const b = document.createElement('div');
       b.className = 'bulb';
       lightsBar.appendChild(b);
+    }
+
+    /* Ambient Falling Rose Petals */
+    const petalLayer = document.getElementById('petal-layer');
+    const petalColors = [
+      'linear-gradient(135deg, #ffd6e0 0%, #ff758f 55%, #b5173d 100%)',
+      'linear-gradient(135deg, #fff0f3 0%, #ff9ebb 55%, #d6336c 100%)',
+      'linear-gradient(135deg, #fff5d6 0%, #f4d06f 65%, #c99432 100%)'
+    ];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = petalColors[i % petalColors.length];
+      p.style.width = (10 + Math.random() * 7) + 'px';
+      p.style.height = (13 + Math.random() * 8) + 'px';
+      p.style.animationDuration = (9 + Math.random() * 9) + 's';
+      p.style.animationDelay = (-Math.random() * 14) + 's';
+      p.style.setProperty('--drift', (Math.random() * 110 - 55).toFixed(0) + 'px');
+      petalLayer.appendChild(p);
     }
 
     /* Live 2027 Countdown (Ethiopia Time UTC+3) */
@@ -1694,7 +2590,7 @@
       const el = document.getElementById('countdown-text');
       if (!el) return;
       if (diff <= 0) {
-        el.innerHTML = 'Happy 2027 Together, Blenyee! 🥂 Tap for Fireworks';
+        el.innerHTML = 'Happy 2027, Blenushayeee! ✨ Tap for Fireworks';
       } else {
         const hrs = Math.floor(diff / 3600000);
         const mins = Math.floor((diff % 3600000) / 60000);
@@ -1708,16 +2604,16 @@
 
     function celebrateNow(ev) {
       burstHearts(ev);
-      launchCelebrationBurst(6);
+      launchCelebrationBurst(5);
     }
 
     /* Fallback SVG Generator */
     function makeFallbackCard(index) {
       const palettes = [
-        ['#2b2d6e', '#ff758f'], ['#1d3557', '#ffd166'], ['#3c1642', '#ff8fab'],
-        ['#1b4332', '#f4d06f'], ['#4a1942', '#ff9ebb'], ['#1e2a5e', '#72efdd'],
-        ['#591c21', '#f4d06f'], ['#283618', '#dda15e'], ['#2b2d42', '#ef233c'],
-        ['#1a1b41', '#f7b267']
+        ['#4a1942', '#ff8fab'], ['#2d1b4e', '#f4d06f'], ['#5e1d40', '#ffb3c6'],
+        ['#1e2a5e', '#f4d06f'], ['#6b1d34', '#ffccd5'], ['#3c1642', '#e0aaff'],
+        ['#591c21', '#f4d06f'], ['#402045', '#ff8fab'], ['#2b2d42', '#ff758f'],
+        ['#3a1c3f', '#ffd166']
       ];
       const [c1, c2] = palettes[index % palettes.length];
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
@@ -1784,8 +2680,62 @@
       cover.innerHTML = `<img src="${CONFIG.albumCoverSrc}" alt="Album cover" style="width:100%;height:100%;object-fit:cover;" />`;
     }
 
+    /* Setup Photorealistic Bouquet & 6 Mini Flower Photo Medallions */
+    const bouquetImgEl = document.getElementById('bouquet-real-img');
+    const bouquetSvgFb = document.getElementById('bouquet-svg-fallback');
+    if (bouquetImgEl) {
+      bouquetImgEl.src = CONFIG.bouquetImage || 'media/bouquet.png';
+      bouquetImgEl.onerror = () => {
+        bouquetImgEl.style.display = 'none';
+        if (bouquetSvgFb) bouquetSvgFb.style.display = 'block';
+      };
+    }
+
+    const pinsLayer = document.getElementById('bouquet-pins-layer');
+    const resolvedBouquetPhotos = (CONFIG.bouquetPhotos || []).map((bp, i) => ({
+      src: bp.src,
+      fallback: makeFallbackCard(i),
+      caption: bp.caption,
+      x: bp.x,
+      y: bp.y,
+      rot: bp.rot,
+      delay: bp.delay
+    }));
+
+    if (pinsLayer) {
+      resolvedBouquetPhotos.forEach((bp, idx) => {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'flower-photo-pin';
+        pin.style.left = bp.x + '%';
+        pin.style.top = bp.y + '%';
+        pin.style.setProperty('--rot', bp.rot + 'deg');
+        pin.style.setProperty('--delay', bp.delay + 's');
+        pin.setAttribute('aria-label', bp.caption);
+        pin.innerHTML = `<img src="${bp.src}" alt="${bp.caption}" loading="lazy" /><span class="pin-heart">♥</span>`;
+        const img = pin.querySelector('img');
+        img.onerror = () => {
+          img.onerror = null;
+          bp.activeSrc = bp.fallback;
+          img.src = bp.fallback;
+        };
+        img.onload = () => {
+          if (!bp.activeSrc) bp.activeSrc = img.src;
+        };
+        pin.onclick = (ev) => {
+          ev.stopPropagation();
+          burstHearts(ev);
+          launchCelebrationBurst(4);
+          openGalleryLightbox(resolvedBouquetPhotos, idx, false);
+        };
+        pinsLayer.appendChild(pin);
+      });
+    }
+
     /* Screen Navigation */
+    let activeScreenId = 'screen-envelope';
     function showScreen(id) {
+      activeScreenId = id;
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(id);
       if (target) target.classList.add('active');
@@ -1796,10 +2746,14 @@
       if (id === 'screen-wishes') {
         setTimeout(initScratchCard, 80);
       }
-      launchCelebrationBurst(3);
+      if (id === 'screen-flowers') {
+        grandFireworksShow();
+      } else {
+        launchCelebrationBurst(4);
+      }
     }
 
-    /* Envelope Opening Interaction */
+    /* Envelope Opening */
     const envBtn = document.getElementById('envelope-btn');
     function openEnvelope() {
       if (envBtn.classList.contains('opening')) return;
@@ -1815,17 +2769,19 @@
       if (e.key === 'Enter' || e.key === ' ') openEnvelope();
     });
 
-    /* Lightbox / Slideshow + Touch Swipe */
+    /* Lightbox / Slideshow + Touch Swipe (supports Memories & Bouquet Photos) */
+    let activeGallery = resolvedMemories;
     let currentIdx = 0;
     let autoplayTimer = null;
 
     function updateLightbox() {
-      const item = resolvedMemories[currentIdx];
+      const item = activeGallery[currentIdx] || resolvedMemories[0];
       document.getElementById('lightbox-img').src = item.activeSrc || item.src;
       document.getElementById('lightbox-caption').textContent = item.caption;
     }
 
-    function openLightbox(idx, auto) {
+    function openGalleryLightbox(gallery, idx, auto) {
+      activeGallery = gallery;
       currentIdx = idx;
       updateLightbox();
       document.getElementById('lightbox').classList.add('open');
@@ -1833,12 +2789,16 @@
       else stopAutoplay();
     }
 
+    function openLightbox(idx, auto) {
+      openGalleryLightbox(resolvedMemories, idx, auto);
+    }
+
     function startSlideshow() {
-      openLightbox(0, true);
+      openGalleryLightbox(resolvedMemories, 0, true);
     }
 
     function stepLightbox(dir) {
-      currentIdx = (currentIdx + dir + resolvedMemories.length) % resolvedMemories.length;
+      currentIdx = (currentIdx + dir + activeGallery.length) % activeGallery.length;
       updateLightbox();
     }
 
@@ -1897,7 +2857,7 @@
       if (ev) burstHearts(ev);
     }
 
-    /* Scratch-Off Golden Ticket */
+    /* Scratch-Off Golden Promise Card */
     let scratchReady = false;
     let scratchRevealed = false;
     function initScratchCard() {
@@ -1912,26 +2872,25 @@
 
       const grad = sctx.createLinearGradient(0, 0, sc.width, sc.height);
       grad.addColorStop(0, '#c9922c');
-      grad.addColorStop(0.35, '#fff1b8');
-      grad.addColorStop(0.65, '#e2b144');
+      grad.addColorStop(0.35, '#fff4c9');
+      grad.addColorStop(0.65, '#e8b48e');
       grad.addColorStop(1, '#b67d1e');
       sctx.fillStyle = grad;
       sctx.fillRect(0, 0, sc.width, sc.height);
 
-      // Subtle shimmer dots
-      sctx.fillStyle = 'rgba(255,255,255,0.28)';
+      sctx.fillStyle = 'rgba(255,255,255,0.34)';
       for (let i = 0; i < 65; i++) {
         sctx.beginPath();
-        sctx.arc(Math.random() * sc.width, Math.random() * sc.height, Math.random() * 2 + 0.6, 0, Math.PI * 2);
+        sctx.arc(Math.random() * sc.width, Math.random() * sc.height, Math.random() * 2.2 + 0.6, 0, Math.PI * 2);
         sctx.fill();
       }
 
-      sctx.fillStyle = '#5a3508';
-      sctx.font = '600 17px Montserrat, sans-serif';
+      sctx.fillStyle = '#5a1e2e';
+      sctx.font = '700 16px Plus Jakarta Sans, sans-serif';
       sctx.textAlign = 'center';
-      sctx.fillText('✨ SCRATCH HERE ✨', sc.width / 2, sc.height / 2 - 4);
-      sctx.font = '13px Montserrat, sans-serif';
-      sctx.fillText('Your 2027 Golden Ticket', sc.width / 2, sc.height / 2 + 18);
+      sctx.fillText('✨ SCRATCH HERE ✨', sc.width / 2, sc.height / 2 - 6);
+      sctx.font = '600 13px Plus Jakarta Sans, sans-serif';
+      sctx.fillText('Your 2027 Promise Card', sc.width / 2, sc.height / 2 + 16);
 
       let drawing = false;
       let strokes = 0;
@@ -1947,15 +2906,15 @@
         const { x, y } = getPos(e);
         sctx.globalCompositeOperation = 'destination-out';
         sctx.beginPath();
-        sctx.arc(x, y, 22, 0, Math.PI * 2);
+        sctx.arc(x, y, 24, 0, Math.PI * 2);
         sctx.fill();
         strokes++;
-        if (strokes > 26 && !scratchRevealed) {
+        if (strokes > 24 && !scratchRevealed) {
           scratchRevealed = true;
           sc.style.transition = 'opacity 0.6s ease';
           sc.style.opacity = '0';
           sc.style.pointerEvents = 'none';
-          document.getElementById('scratch-hint').textContent = '🎉 Ticket unlocked! Screenshot & claim anytime in 2027 ♡';
+          document.getElementById('scratch-hint').textContent = '✨ ስጦታሽ ተከፍቷል! Screenshot አድርጊና በ2027 በፈለግሽው ቀን ጠይቂኝ ♡';
           launchCelebrationBurst(5);
         }
       }
@@ -1999,33 +2958,33 @@
       lanternsSent++;
       document.getElementById('lantern-count-msg').textContent =
         lanternsSent === 1
-          ? '🏮 Your first 2027 wish is floating to the stars!'
-          : `🏮 ${lanternsSent} wishes sent to the 2027 sky ✨`;
+          ? '🏮 የመጀመሪያው የ2027 ምኞትሽ ወደ ሰማይ ወጥቷል ✨'
+          : `🏮 ${lanternsSent} wishes floating in the 2027 sky ✨`;
 
       input.value = '';
       launchCelebrationBurst(2);
-      setTimeout(() => lantern.remove(), 11200);
+      setTimeout(() => lantern.remove(), 11600);
     }
 
-    /* Heart & Petal Burst */
+    /* Heart, Rose & Sparkle Burst */
     function burstHearts(ev) {
-      const icons = ['♡', '🌸', '✨', '🌹', '💛'];
+      const icons = ['♡', '🌸', '✨', '🌹', '💛', '❀'];
       const x = (ev && ev.clientX) || window.innerWidth / 2;
       const y = (ev && ev.clientY) || window.innerHeight / 2;
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 12; i++) {
         const el = document.createElement('span');
         el.className = 'burst-item';
         el.textContent = icons[i % icons.length];
         el.style.left = x + 'px';
         el.style.top = y + 'px';
-        el.style.setProperty('--dx', (Math.random() * 180 - 90) + 'px');
-        el.style.setProperty('--dy', (-60 - Math.random() * 110) + 'px');
+        el.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+        el.style.setProperty('--dy', (-70 - Math.random() * 120) + 'px');
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1350);
+        setTimeout(() => el.remove(), 1400);
       }
     }
 
-    /* Gentle Romantic Music Box (Web Audio API — works 100% offline across screens) */
+    /* Gentle Romantic Music Box (Web Audio API — works offline across screens) */
     let audioCtx = null;
     let musicPlaying = false;
     let melodyTimer = null;
@@ -2092,7 +3051,7 @@
       syncMusicUI();
     }
 
-    /* Animated Fireworks & Starfield Canvas + Tap-to-Launch Fireworks */
+    /* Animated Fireworks & Stardust Canvas — Grand Festival Mode */
     const canvas = document.getElementById('fireworks-canvas');
     const ctx = canvas.getContext('2d');
     let W = canvas.width = window.innerWidth;
@@ -2103,89 +3062,248 @@
       H = canvas.height = window.innerHeight;
     });
 
-    const stars = Array.from({ length: 90 }, () => ({
+    const stars = Array.from({ length: 85 }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      r: Math.random() * 1.6 + 0.4,
+      r: Math.random() * 1.45 + 0.35,
       a: Math.random(),
       da: (Math.random() * 0.02 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
     }));
 
+    const rockets = [];
     const particles = [];
-    const fwColors = ['#ffd166', '#ff758f', '#72efdd', '#c77dff', '#fff1b8', '#ff9f1c'];
+    const fwColors = ['#ffe599', '#ff8fab', '#ffc2d1', '#e0aaff', '#fff4c9', '#f4b942', '#ff5d8f', '#ffd6a5', '#72efdd'];
 
-    function spawnFirework(x, y, heartShape = false) {
+    function pickType(forceType) {
+      if (forceType) return forceType;
+      const r = Math.random();
+      if (r < 0.28) return 'heart';
+      if (r < 0.56) return 'double';
+      if (r < 0.80) return 'willow';
+      return 'peony';
+    }
+
+    function launchRocket(targetX, targetY, forceType) {
+      const startX = (typeof targetX === 'number') ? targetX + (Math.random() * 36 - 18) : W * (0.12 + Math.random() * 0.76);
+      const endX = (typeof targetX === 'number') ? targetX : startX + (Math.random() * 70 - 35);
+      const endY = (typeof targetY === 'number') ? targetY : H * (0.11 + Math.random() * 0.42);
       const color = fwColors[Math.floor(Math.random() * fwColors.length)];
-      const count = heartShape ? 38 : 34;
-      for (let i = 0; i < count; i++) {
-        let vx, vy;
-        if (heartShape) {
+      const frames = 22 + Math.floor(Math.random() * 10);
+      rockets.push({
+        x: startX,
+        y: H + 10,
+        vx: (endX - startX) / frames,
+        vy: (endY - (H + 10)) / frames,
+        targetY: endY,
+        color,
+        type: pickType(forceType),
+        trail: []
+      });
+    }
+
+    function spawnFirework(x, y, typeOrHeart = false) {
+      const type = typeOrHeart === true ? 'heart' : (typeof typeOrHeart === 'string' ? typeOrHeart : pickType());
+      const mainColor = fwColors[Math.floor(Math.random() * fwColors.length)];
+      const coreColor = '#fff6cc';
+
+      if (type === 'heart') {
+        const count = 44;
+        for (let i = 0; i < count; i++) {
           const t = (Math.PI * 2 * i) / count;
-          vx = (16 * Math.pow(Math.sin(t), 3)) * 0.16;
-          vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.16;
-        } else {
-          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
-          const speed = Math.random() * 3.4 + 1.2;
-          vx = Math.cos(angle) * speed;
-          vy = Math.sin(angle) * speed;
+          const vx = (16 * Math.pow(Math.sin(t), 3)) * 0.19;
+          const vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.19;
+          particles.push({
+            x, y, px: x, py: y, vx, vy,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.008,
+            color: i % 3 === 0 ? '#ffc2d1' : '#ff6b9d',
+            size: 2.3 + Math.random() * 1.1,
+            drag: 0.986,
+            grav: 0.02
+          });
         }
-        particles.push({
-          x, y, vx, vy,
-          life: 1,
-          decay: Math.random() * 0.014 + 0.01,
-          color: heartShape ? '#ff758f' : color,
-          size: Math.random() * 2.2 + 1.2
-        });
+      } else if (type === 'double') {
+        const outer = 42, inner = 22;
+        const innerColor = fwColors[Math.floor(Math.random() * fwColors.length)];
+        for (let i = 0; i < outer; i++) {
+          const angle = (Math.PI * 2 * i) / outer + Math.random() * 0.08;
+          const speed = 3.6 + Math.random() * 1.3;
+          particles.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.008,
+            color: mainColor,
+            size: 2.3 + Math.random() * 1.1,
+            drag: 0.98,
+            grav: 0.032
+          });
+        }
+        for (let i = 0; i < inner; i++) {
+          const angle = (Math.PI * 2 * i) / inner + Math.random() * 0.1;
+          const speed = 1.6 + Math.random() * 0.9;
+          particles.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.008,
+            color: innerColor === mainColor ? coreColor : innerColor,
+            size: 1.9 + Math.random() * 0.9,
+            drag: 0.982,
+            grav: 0.026
+          });
+        }
+      } else if (type === 'willow') {
+        const count = 46;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.1;
+          const speed = 1.8 + Math.random() * 3.1;
+          particles.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.0085 + Math.random() * 0.006,
+            color: i % 4 === 0 ? '#fff6cc' : '#f4c95d',
+            size: 2.0 + Math.random() * 1.0,
+            drag: 0.974,
+            grav: 0.052
+          });
+        }
+      } else {
+        const count = 38;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+          const speed = 1.4 + Math.random() * 3.4;
+          particles.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.009,
+            color: i % 5 === 0 ? coreColor : mainColor,
+            size: 2.1 + Math.random() * 1.1,
+            drag: 0.982,
+            grav: 0.032
+          });
+        }
       }
     }
 
     function launchCelebrationBurst(count) {
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
-          spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.14 + Math.random() * 0.36), i === 0);
-        }, i * 240);
+          spawnFirework(W * (0.12 + Math.random() * 0.76), H * (0.10 + Math.random() * 0.42), i === 0 ? 'heart' : undefined);
+        }, i * 210);
       }
     }
 
-    /* Launch firework when tapping empty background */
+    function grandFireworksShow(ev) {
+      if (ev) burstHearts(ev);
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          if (i % 2 === 0) {
+            launchRocket(W * (0.12 + Math.random() * 0.76), H * (0.10 + Math.random() * 0.40), i === 2 ? 'heart' : undefined);
+          } else {
+            spawnFirework(W * (0.12 + Math.random() * 0.76), H * (0.11 + Math.random() * 0.45), i === 1 ? 'heart' : (i === 5 ? 'willow' : 'double'));
+          }
+        }, i * 190);
+      }
+    }
+
     document.addEventListener('click', ev => {
-      if (ev.target.closest('button, input, .hub-item, .envelope-wrap, .polaroid, .note-card, .bouquet-box, .jar-wrap, .scratch-wrap, .countdown-pill, video')) {
+      if (ev.target.closest('button, input, .hub-item, .envelope-wrap, .polaroid, .note-card, .jar-wrap, .scratch-wrap, .countdown-pill, .gold-wax-badge, .flower-photo-pin, video')) {
         return;
       }
-      spawnFirework(ev.clientX, ev.clientY, Math.random() < 0.35);
+      spawnFirework(ev.clientX, ev.clientY, Math.random() < 0.42 ? 'heart' : 'double');
+      if (activeScreenId === 'screen-flowers') {
+        setTimeout(() => spawnFirework(ev.clientX + (Math.random() * 90 - 45), ev.clientY - 30, 'willow'), 140);
+      }
     });
 
+    /* Dense fireworks on Flowers screen, graceful fireworks elsewhere */
     setInterval(() => {
-      if (particles.length < 180) {
-        spawnFirework(W * (0.12 + Math.random() * 0.76), H * (0.12 + Math.random() * 0.42), false);
+      if (activeScreenId === 'screen-flowers') {
+        if (particles.length < 440) {
+          launchRocket(undefined, H * (0.09 + Math.random() * 0.46));
+          if (Math.random() < 0.72) {
+            setTimeout(() => spawnFirework(W * (0.08 + Math.random() * 0.84), H * (0.12 + Math.random() * 0.56)), 180);
+          }
+        }
+      } else {
+        if (particles.length < 220) {
+          if (Math.random() < 0.5) launchRocket();
+          else spawnFirework(W * (0.12 + Math.random() * 0.76), H * (0.12 + Math.random() * 0.40));
+        }
       }
-    }, 1700);
+    }, 640);
 
     function loop() {
-      ctx.fillStyle = 'rgba(7, 11, 36, 0.22)';
-      ctx.fillRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H);
 
       for (const s of stars) {
         s.a += s.da;
-        if (s.a > 1 || s.a < 0.15) s.da *= -1;
-        ctx.fillStyle = `rgba(255, 250, 230, ${s.a})`;
+        if (s.a > 0.92 || s.a < 0.14) s.da *= -1;
+        ctx.fillStyle = `rgba(255, 245, 220, ${s.a * 0.72})`;
         ctx.beginPath();
         ctx.arc(s.x % W, s.y % H, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      /* Draw rising rockets */
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rk = rockets[i];
+        rk.trail.push({ x: rk.x, y: rk.y });
+        if (rk.trail.length > 7) rk.trail.shift();
+        rk.x += rk.vx;
+        rk.y += rk.vy;
+
+        ctx.strokeStyle = 'rgba(255, 232, 163, 0.75)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        rk.trail.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        ctx.fillStyle = '#fff8d6';
+        ctx.beginPath();
+        ctx.arc(rk.x, rk.y, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (rk.y <= rk.targetY) {
+          spawnFirework(rk.x, rk.y, rk.type);
+          rockets.splice(i, 1);
+        }
+      }
+
+      /* Draw glowing particles with motion streaks */
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.032;
-        p.vx *= 0.985;
+        p.vy += p.grav;
+        p.vx *= p.drag;
+        p.vy *= p.drag;
         p.life -= p.decay;
         if (p.life <= 0) {
           particles.splice(i, 1);
           continue;
         }
-        ctx.globalAlpha = p.life;
+        ctx.globalAlpha = Math.max(0, p.life * 0.65);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(p.px, p.py);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.globalAlpha = Math.max(0, p.life);
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -2196,7 +3314,7 @@
     }
 
     loop();
-    launchCelebrationBurst(3);
+    launchCelebrationBurst(5);
   </script>
 </body>
 </html>
