@@ -48,6 +48,72 @@
       pointer-events: none;
     }
 
+    /* Floating Lantern Layer */
+    #lantern-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .sky-lantern {
+      position: absolute;
+      bottom: -90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: lanternRise 11s ease-in forwards;
+    }
+
+    .lantern-body {
+      width: 54px;
+      height: 68px;
+      border-radius: 22px 22px 10px 10px;
+      background: radial-gradient(circle at 50% 65%, #fff7cc 0%, #ffb703 45%, #e85d04 88%, #9d0208 100%);
+      box-shadow: 0 0 28px 10px rgba(255, 183, 3, 0.55), inset 0 -10px 14px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #4a1200;
+      line-height: 1.15;
+      overflow: hidden;
+    }
+
+    .lantern-flame {
+      width: 12px;
+      height: 7px;
+      background: #fff3b0;
+      border-radius: 50%;
+      margin-top: -3px;
+      box-shadow: 0 0 12px 4px #ffd166;
+    }
+
+    .lantern-label {
+      margin-top: 6px;
+      background: rgba(10, 15, 42, 0.72);
+      border: 1px solid rgba(244, 208, 111, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: var(--gold-1);
+      white-space: nowrap;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes lanternRise {
+      0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(-52vh) translateX(var(--sway)) scale(1); opacity: 1; }
+      100% { transform: translateY(-115vh) translateX(calc(var(--sway) * -1)) scale(0.68); opacity: 0; }
+    }
+
     /* String Lights */
     .lights-bar {
       position: fixed;
@@ -104,6 +170,37 @@
       100% { opacity: 1; transform: scale(1.08); }
     }
 
+    /* Global Floating Music Pill */
+    .music-pill {
+      position: fixed;
+      top: 30px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 208, 111, 0.45);
+      background: rgba(11, 17, 48, 0.75);
+      color: var(--gold-1);
+      font-size: 0.76rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .music-pill:hover {
+      background: rgba(244, 208, 111, 0.22);
+      transform: scale(1.04);
+    }
+
+    .music-pill.active {
+      border-color: #ff758f;
+      box-shadow: 0 0 16px rgba(255, 117, 143, 0.4);
+    }
+
     /* Floating Red Balloons */
     .balloon-layer {
       position: fixed;
@@ -154,7 +251,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 56px 20px 44px;
+      padding: 66px 20px 44px;
       animation: fadeInScreen 0.75s ease forwards;
     }
 
@@ -328,12 +425,12 @@
     }
 
     .hub-title {
-      font-size: clamp(2.8rem, 9vw, 4.6rem);
+      font-size: clamp(2.6rem, 9vw, 4.4rem);
     }
 
     .hub-year {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 11vw, 4.8rem);
+      font-size: clamp(2.8rem, 10vw, 4.4rem);
       font-weight: 700;
       letter-spacing: 4px;
       background: linear-gradient(180deg, #fff5cc 0%, #f4d06f 55%, #c9922c 100%);
@@ -341,22 +438,50 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 16px rgba(244, 208, 111, 0.3));
       margin-top: -6px;
-      margin-bottom: 34px;
+      margin-bottom: 14px;
+    }
+
+    /* Countdown Pill */
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 208, 111, 0.38);
+      color: var(--gold-1);
+      font-size: 0.8rem;
+      letter-spacing: 0.8px;
+      margin-bottom: 26px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .countdown-pill:hover {
+      transform: scale(1.04);
+      background: rgba(244, 208, 111, 0.14);
+    }
+
+    .countdown-num {
+      font-weight: 600;
+      color: #ffd166;
     }
 
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(92px, 128px));
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(112px, 148px));
+      gap: 18px;
       justify-content: center;
-      max-width: 600px;
+      max-width: 520px;
       width: 100%;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 520px) {
       .hub-grid {
-        grid-template-columns: repeat(2, minmax(120px, 152px));
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(126px, 158px));
+        gap: 15px;
       }
     }
 
@@ -364,13 +489,14 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 16px;
-      padding: 18px 12px 14px;
+      padding: 16px 12px 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
       backdrop-filter: blur(8px);
+      position: relative;
       transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
@@ -381,9 +507,23 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
     }
 
+    .new-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff758f, #e63946);
+      color: #fff;
+    }
+
     .hub-icon {
-      width: 64px;
-      height: 64px;
+      width: 58px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -397,11 +537,12 @@
     }
 
     .hub-caption {
-      margin-top: 26px;
+      margin-top: 22px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--text-soft);
+      text-align: center;
     }
 
     /* Back Button */
@@ -427,7 +568,7 @@
 
     /* Screen 3: Letter */
     .section-title {
-      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      font-size: clamp(2.3rem, 8vw, 3.5rem);
       margin-bottom: 18px;
     }
 
@@ -643,8 +784,10 @@
     .lightbox-controls {
       margin-top: 20px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     /* Screen 5: Flowers */
@@ -838,6 +981,239 @@
       color: var(--text-soft);
     }
 
+    /* Screen 7: Love Jar */
+    .jar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .jar-wrap {
+      width: 165px;
+      height: 205px;
+      cursor: pointer;
+      filter: drop-shadow(0 16px 28px rgba(255, 117, 143, 0.3));
+      transition: transform 0.25s ease;
+    }
+
+    .jar-wrap:hover {
+      transform: scale(1.06);
+    }
+
+    .jar-wrap.shake {
+      animation: jarShake 0.48s ease;
+    }
+
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-10deg) scale(1.04); }
+      40% { transform: rotate(10deg) scale(1.04); }
+      60% { transform: rotate(-6deg); }
+      80% { transform: rotate(6deg); }
+    }
+
+    .jar-note-paper {
+      width: 100%;
+      min-height: 145px;
+      padding: 22px 20px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #fffaf0 0%, #fcebd2 100%);
+      color: #3a2315;
+      border: 1.5px solid #d4a038;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .jar-note-paper.pop {
+      animation: notePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes notePop {
+      0% { opacity: 0; transform: scale(0.84) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .jar-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #b5171e;
+      font-weight: 600;
+    }
+
+    .jar-text-en {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      line-height: 1.4;
+      color: #331e10;
+    }
+
+    .jar-text-am {
+      font-family: 'Noto Serif Ethiopic', serif;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #633418;
+    }
+
+    .jar-counter {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    /* Screen 8: 2027 Wishes + Golden Scratch Card */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      max-width: 470px;
+      width: 100%;
+    }
+
+    .glass-card {
+      background: rgba(14, 21, 56, 0.66);
+      border: 1px solid rgba(244, 208, 111, 0.3);
+      border-radius: 18px;
+      padding: 20px 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .card-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 6px;
+    }
+
+    .card-h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .scratch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 148px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--gold-2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fff8e7 0%, #ffe6b3 100%);
+      color: #4a1c1c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      gap: 4px;
+    }
+
+    .scratch-secret strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #9e1b24;
+    }
+
+    .scratch-secret span {
+      font-family: 'Noto Serif Ethiopic', 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      color: #4a2a18;
+      line-height: 1.45;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .scratch-hint {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .wish-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .wish-input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .wish-input::placeholder {
+      color: rgba(199, 205, 232, 0.65);
+    }
+
+    .wish-input:focus {
+      border-color: var(--gold-2);
+    }
+
+    .wish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .wish-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-soft);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wish-chip:hover {
+      border-color: var(--gold-2);
+      color: var(--gold-1);
+      background: rgba(244, 208, 111, 0.16);
+    }
+
+    .lantern-count-msg {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--gold-1);
+      min-height: 18px;
+    }
+
     /* Burst hearts/petals */
     .burst-item {
       position: fixed;
@@ -855,9 +1231,15 @@
 </head>
 <body>
   <canvas id="fireworks-canvas"></canvas>
+  <div id="lantern-layer"></div>
 
   <div class="lights-wire"></div>
   <div class="lights-bar" id="lights-bar"></div>
+
+  <button class="music-pill" id="global-music-pill" onclick="toggleMusicBox()" aria-label="Toggle ambient music">
+    <span id="pill-icon">🎵</span>
+    <span id="pill-text">Melody</span>
+  </button>
 
   <div class="balloon-layer">
     <div class="balloon b1"></div>
@@ -888,10 +1270,15 @@
     <h1 class="gold-script hub-title">Happy New Year, Blenyee!</h1>
     <div class="hub-year">2027</div>
 
+    <div class="countdown-pill" id="countdown-pill" onclick="celebrateNow(event)" title="Tap for fireworks!">
+      <span>✨</span>
+      <span id="countdown-text">Loading 2027...</span>
+    </div>
+
     <div class="hub-grid">
       <div class="hub-item" onclick="showScreen('screen-letter')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="54" height="54">
+          <svg viewBox="0 0 64 64" width="50" height="50">
             <rect x="6" y="14" width="52" height="36" rx="4" fill="#c92323" />
             <polygon points="6,14 32,35 58,14" fill="#e63946" />
             <circle cx="32" cy="34" r="5" fill="#f4d06f" />
@@ -902,7 +1289,7 @@
 
       <div class="hub-item" onclick="showScreen('screen-memories')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="54" height="54">
+          <svg viewBox="0 0 64 64" width="50" height="50">
             <rect x="8" y="12" width="32" height="38" rx="3" fill="#fff" transform="rotate(-8 24 31)" />
             <rect x="12" y="16" width="24" height="24" fill="#2c3a7a" transform="rotate(-8 24 31)" />
             <rect x="24" y="14" width="32" height="38" rx="3" fill="#fff8eb" transform="rotate(7 40 33)" />
@@ -915,7 +1302,7 @@
 
       <div class="hub-item" onclick="showScreen('screen-flowers')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="54" height="54">
+          <svg viewBox="0 0 64 64" width="50" height="50">
             <polygon points="18,32 46,32 36,58 28,58" fill="#dfb78c" />
             <circle cx="24" cy="24" r="9" fill="#ff758f" />
             <circle cx="40" cy="24" r="9" fill="#ffd166" />
@@ -929,7 +1316,7 @@
 
       <div class="hub-item" onclick="showScreen('screen-song')">
         <div class="hub-icon">
-          <svg viewBox="0 0 64 64" width="54" height="54">
+          <svg viewBox="0 0 64 64" width="50" height="50">
             <rect x="10" y="10" width="44" height="44" rx="10" fill="#232c5c" stroke="#f4d06f" stroke-width="2" />
             <circle cx="32" cy="32" r="15" fill="#111630" stroke="#ff758f" stroke-width="2" />
             <circle cx="32" cy="32" r="5" fill="#f4d06f" />
@@ -938,9 +1325,43 @@
         </div>
         <span class="hub-label">Our Song</span>
       </div>
+
+      <div class="hub-item" onclick="showScreen('screen-jar')">
+        <span class="new-badge">New</span>
+        <div class="hub-icon">
+          <svg viewBox="0 0 64 64" width="50" height="50">
+            <rect x="21" y="7" width="22" height="7" rx="2" fill="#d4a038" />
+            <path d="M18,16 L46,16 C50,16 52,20 52,26 L52,50 C52,55 48,58 43,58 L21,58 C16,58 12,55 12,50 L12,26 C12,20 14,16 18,16 Z" fill="rgba(255,241,184,0.18)" stroke="#f4d06f" stroke-width="2.2" />
+            <text x="25" y="42" fill="#ff758f" font-size="14">♥</text>
+            <text x="36" y="34" fill="#ffd166" font-size="12">♥</text>
+            <text x="33" y="51" fill="#ffadad" font-size="13">♥</text>
+            <text x="21" y="52" fill="#72efdd" font-size="10">★</text>
+          </svg>
+        </div>
+        <span class="hub-label">Love Jar</span>
+      </div>
+
+      <div class="hub-item" onclick="showScreen('screen-wishes')">
+        <span class="new-badge">New</span>
+        <div class="hub-icon">
+          <svg viewBox="0 0 64 64" width="50" height="50">
+            <rect x="17" y="10" width="30" height="38" rx="12" fill="url(#lgrad)" stroke="#fff1b8" stroke-width="1.5" />
+            <defs>
+              <radialGradient id="lgrad" cx="50%" cy="60%" r="55%">
+                <stop offset="0%" stop-color="#fff3b0" />
+                <stop offset="55%" stop-color="#ffb703" />
+                <stop offset="100%" stop-color="#d62828" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="32" cy="48" rx="8" ry="3.5" fill="#fff1b8" />
+            <text x="32" y="33" text-anchor="middle" fill="#6b1116" font-size="13">♡</text>
+          </svg>
+        </div>
+        <span class="hub-label">2027 Wishes</span>
+      </div>
     </div>
 
-    <p class="hub-caption">Click one to open ♡</p>
+    <p class="hub-caption">Click one to open ♡ (Tap anywhere in the sky for fireworks!)</p>
   </section>
 
   <!-- SCREEN 3: LETTER -->
@@ -977,7 +1398,7 @@
 
   <!-- LIGHTBOX FOR MEMORIES -->
   <div class="lightbox" id="lightbox">
-    <div class="lightbox-polaroid">
+    <div class="lightbox-polaroid" id="lightbox-card">
       <img id="lightbox-img" src="" alt="Memory" />
       <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
@@ -1001,41 +1422,31 @@
 
       <div class="bouquet-box" onclick="burstHearts(event)" title="Tap the flowers ♡">
         <svg viewBox="0 0 260 320" width="100%" height="100%">
-          <!-- Kraft paper wrap back -->
           <polygon points="48,132 212,132 152,292 108,292" fill="#e5c59b" stroke="#c39a6b" stroke-width="2" />
           <polygon points="48,132 130,90 212,132" fill="#efd4ae" />
-          <!-- Greenery leaves -->
           <ellipse cx="78" cy="112" rx="22" ry="11" fill="#4f772d" transform="rotate(-32 78 112)" />
           <ellipse cx="182" cy="112" rx="22" ry="11" fill="#4f772d" transform="rotate(32 182 112)" />
           <ellipse cx="130" cy="64" rx="14" ry="26" fill="#5e8c3a" />
           <ellipse cx="95" cy="84" rx="12" ry="24" fill="#6a994e" transform="rotate(-24 95 84)" />
           <ellipse cx="165" cy="84" rx="12" ry="24" fill="#6a994e" transform="rotate(24 165 84)" />
-          <!-- Flowers -->
-          <!-- Pink rose left -->
           <circle cx="94" cy="120" r="24" fill="#ff758f" />
           <circle cx="94" cy="120" r="15" fill="#ff4d6d" />
           <circle cx="94" cy="120" r="7" fill="#c9184a" />
-          <!-- Yellow sunflower right -->
           <circle cx="166" cy="118" r="25" fill="#ffd166" />
           <circle cx="166" cy="118" r="13" fill="#7f4f24" />
-          <!-- Deep red center rose -->
           <circle cx="130" cy="98" r="27" fill="#e63946" />
           <circle cx="130" cy="98" r="17" fill="#c1121f" />
           <circle cx="130" cy="98" r="8" fill="#780000" />
-          <!-- Peach blooms -->
           <circle cx="122" cy="142" r="20" fill="#ffb5a7" />
           <circle cx="122" cy="142" r="10" fill="#f28482" />
           <circle cx="152" cy="146" r="18" fill="#ffe5d9" />
           <circle cx="152" cy="146" r="8" fill="#ffb4a2" />
-          <!-- Baby's breath sparkles -->
           <circle cx="72" cy="96" r="4" fill="#fff" />
           <circle cx="188" cy="94" r="4" fill="#fff" />
           <circle cx="112" cy="70" r="3.5" fill="#fff" />
           <circle cx="150" cy="68" r="3.5" fill="#fff" />
           <circle cx="100" cy="154" r="3.5" fill="#fff" />
-          <!-- Front wrap fold -->
           <polygon points="62,154 130,210 198,154 152,292 108,292" fill="#f2d7b1" stroke="#cfa87a" stroke-width="1.5" />
-          <!-- Sage ribbon bow -->
           <path d="M104,228 Q130,238 156,228 L152,244 Q130,252 108,244 Z" fill="#84a98c" />
           <ellipse cx="112" cy="236" rx="18" ry="10" fill="#95b89c" transform="rotate(-14 112 236)" />
           <ellipse cx="148" cy="236" rx="18" ry="10" fill="#95b89c" transform="rotate(14 148 236)" />
@@ -1086,9 +1497,104 @@
     <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
   </section>
 
+  <!-- SCREEN 7: LOVE JAR -->
+  <section class="screen" id="screen-jar">
+    <h2 class="gold-script section-title">Jar of love notes</h2>
+    <p class="memories-sub">Tap the jar whenever you want a reminder of how much you mean to me</p>
+
+    <div class="jar-stage">
+      <div class="jar-wrap" id="love-jar-btn" onclick="pullJarNote(event)" role="button" tabindex="0" aria-label="Pull a love note">
+        <svg viewBox="0 0 180 220" width="100%" height="100%">
+          <!-- Cork / Gold lid -->
+          <rect x="46" y="10" width="88" height="22" rx="7" fill="url(#lidGrad)" stroke="#9e7424" stroke-width="2" />
+          <rect x="54" y="32" width="72" height="10" rx="3" fill="#c9922c" />
+          <defs>
+            <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d4a038" />
+              <stop offset="50%" stop-color="#fff1b8" />
+              <stop offset="100%" stop-color="#b88422" />
+            </linearGradient>
+          </defs>
+          <!-- Glass body -->
+          <path d="M46,44 L134,44 C150,44 160,58 160,76 L160,180 C160,198 146,210 128,210 L52,210 C34,210 20,198 20,180 L20,76 C20,58 30,44 46,44 Z"
+                fill="rgba(255,250,235,0.12)" stroke="rgba(244,208,111,0.75)" stroke-width="3" />
+          <!-- Glass shine -->
+          <path d="M36,72 L36,174" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round" />
+          <!-- Rolled notes & glowing hearts inside -->
+          <rect x="44" y="156" width="38" height="14" rx="5" fill="#ff758f" transform="rotate(-14 63 163)" />
+          <rect x="86" y="160" width="42" height="14" rx="5" fill="#ffd166" transform="rotate(12 107 167)" />
+          <rect x="64" y="138" width="44" height="14" rx="5" fill="#ffadad" transform="rotate(-5 86 145)" />
+          <rect x="102" y="132" width="36" height="14" rx="5" fill="#72efdd" transform="rotate(24 120 139)" />
+          <rect x="42" y="128" width="38" height="14" rx="5" fill="#c77dff" transform="rotate(18 61 135)" />
+          <rect x="66" y="114" width="44" height="14" rx="5" fill="#fff1b8" transform="rotate(-12 88 121)" />
+          <text x="58" y="102" fill="#ff758f" font-size="20">♥</text>
+          <text x="104" y="96" fill="#ffd166" font-size="18">♥</text>
+          <text x="82" y="80" fill="#ff4d6d" font-size="16">✦</text>
+          <!-- Ribbon around neck -->
+          <rect x="48" y="42" width="84" height="9" rx="4" fill="#e63946" />
+          <circle cx="90" cy="46" r="6" fill="#f4d06f" />
+        </svg>
+      </div>
+
+      <div class="jar-note-paper" id="jar-note-card">
+        <div class="jar-tag" id="jar-tag">TAP THE JAR ♡</div>
+        <div class="jar-text-en" id="jar-text-en">Every note inside is a little piece of my heart for you.</div>
+        <div class="jar-text-am" id="jar-text-am">ማሰሮውን ነካ አድርጊውና የፍቅር ማስታወሻ አውጪ ✨</div>
+      </div>
+
+      <div class="memories-actions" style="margin-bottom:0;">
+        <button class="pill-btn" onclick="pullJarNote(event)">✨ Pull Another Note</button>
+      </div>
+      <div class="jar-counter" id="jar-counter">0 / 12 notes opened</div>
+    </div>
+
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+  </section>
+
+  <!-- SCREEN 8: 2027 WISHES & SCRATCH CARD -->
+  <section class="screen" id="screen-wishes">
+    <h2 class="gold-script section-title">2027 Wishes &amp; Surprise</h2>
+
+    <div class="wishes-grid">
+      <!-- Golden Scratch-Off Voucher -->
+      <div class="glass-card">
+        <div class="card-kicker">SECRET NEW YEAR TICKET</div>
+        <h3 class="card-h3">Scratch to Reveal Your 2027 Gift ✨</h3>
+        <div class="scratch-wrap" id="scratch-wrap">
+          <div class="scratch-secret">
+            <strong>🎟️ Golden Date Pass — 2027</strong>
+            <span>Good for 1 Dream Date + Your Favorite Treat, Anytime You Choose!</span>
+            <span>የፈለግሽው ቀን የሚያምር ዴትና የምትወጂው ግብዣ — ከናቲ ♡</span>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+        <div class="scratch-hint" id="scratch-hint">Rub the gold foil with your finger 👆</div>
+      </div>
+
+      <!-- Sky Lantern Wish Maker -->
+      <div class="glass-card">
+        <div class="card-kicker">MAKE A 2027 WISH</div>
+        <h3 class="card-h3">Release a Sky Lantern 🏮</h3>
+        <div class="wish-input-row">
+          <input class="wish-input" id="wish-input" type="text" maxlength="46" placeholder="Write our 2027 wish..." />
+          <button class="pill-btn" onclick="releaseWishLantern()">Release ✨</button>
+        </div>
+        <div class="wish-chips">
+          <button class="wish-chip" onclick="presetWish('More laughter together ♡')">More laughter ♡</button>
+          <button class="wish-chip" onclick="presetWish('ሰላምና ደስታ ለሁለታችን ✨')">ሰላምና ደስታ ✨</button>
+          <button class="wish-chip" onclick="presetWish('Straight A’s &amp; success 🎓')">Success in 2027 🎓</button>
+          <button class="wish-chip" onclick="presetWish('Forever side by side ❤️')">Forever us ❤️</button>
+        </div>
+        <div class="lantern-count-msg" id="lantern-count-msg"></div>
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="showScreen('screen-hub')">← Back</button>
+  </section>
+
   <script>
     /* ==============================================================
-       MEDIA CONFIGURATION (Muse: update file paths inside media/ here)
+       MEDIA CONFIGURATION (Preserves media/ paths for GitHub Pages)
        ============================================================== */
     const CONFIG = {
       memories: [
@@ -1104,8 +1610,72 @@
         { src: 'media/photo10.jpg', caption: 'Memory no. 10 ♡' }
       ],
       videoSrc: 'media/video.mp4',
-      albumCoverSrc: '' // Optional: e.g. 'media/photo1.jpg'
+      albumCoverSrc: ''
     };
+
+    /* 12 Bilingual Love Jar Notes */
+    const LOVE_NOTES = [
+      {
+        tag: 'OPEN WHEN YOU MISS ME',
+        en: 'Close your eyes for three seconds—I’m probably already thinking about you right now.',
+        am: 'ዓይንሽን ለሦስት ሰከንድ ጨፍኚ—ልክ አሁን እኔም ስለ አንቺ እያሰብኩ ነው።'
+      },
+      {
+        tag: 'MY FAVORITE SOUND',
+        en: 'Hearing your laugh can flip my entire day from exhausting to unforgettable.',
+        am: 'የአንቺ ሳቅ ብቻ የደከመ ቀኔን ወደ ደስታ ይቀይረዋል።'
+      },
+      {
+        tag: '2027 PROMISE',
+        en: 'No matter how busy university or life gets, I will always make time for you.',
+        am: 'ትምህርትና ሕይወት ምንም ቢበዛብን፣ ለአንቺ ሁልጊዜ ጊዜ አለኝ።'
+      },
+      {
+        tag: 'PLAYFUL TRUCE ⚽',
+        en: 'I love you so much that I won’t even tease you about Manchester United… today 😉',
+        am: 'በጣም ስለምወድሽ ዛሬ ስለ ማንችስተር ዩናይትድ አላሾፍብሽም 😉❤️'
+      },
+      {
+        tag: 'MY SAFE PLACE',
+        en: 'With you, I don’t have to pretend or hurry—just being beside you feels like home.',
+        am: 'ከአንቺ ጋር ስሆን ልቤ ሙሉ ሰላም ያገኛል—የልቤ ማረፊያ ነሽ።'
+      },
+      {
+        tag: 'SO PROUD OF YOU',
+        en: 'I admire your kindness, your effort, and the way you shine every single day.',
+        am: 'ጥንካሬሽን፣ ደግነትሽን እና በየቀኑ የምታበሪበትን መንገድ በጣም አደንቃለሁ።'
+      },
+      {
+        tag: 'ONE YEAR & COUNTING',
+        en: 'Our first year together was already my favorite chapter—2027 is going to be even better.',
+        am: 'አብረን ያሳለፍነው አንድ ዓመት ምርጡ ጊዜዬ ነው፤ 2027 ደግሞ የበለጠ ያምራል።'
+      },
+      {
+        tag: 'OPEN WHEN YOU ARE TIRED',
+        en: 'Take a deep breath, my love. You are doing amazing, and I’m cheering for you always.',
+        am: 'እረፍት ውሰጂ የኔ ቆንጆ—በጣም ጎበዝ ነሽ፣ ሁልጊዜም ከጎንሽ ነኝ።'
+      },
+      {
+        tag: 'LITTLE THINGS',
+        en: 'Even our random conversations and silly moments mean everything to me.',
+        am: 'ትናንሾቹ ጨዋታዎቻችንና ሳቃችን እንኳ ለእኔ ትልቅ ዋጋ አላቸው።'
+      },
+      {
+        tag: 'SOUL LANGUAGE',
+        en: 'Even when we disagree, my heart never stops choosing you.',
+        am: 'አንዳንዴ ብንጋጭም እንኳ፣ አንቺ የነፍሴ ቋንቋ ነሽ—ሁሌም ምርጫዬ አንቺ ነሽ።'
+      },
+      {
+        tag: 'MORNING SUNSHINE',
+        en: 'Every sunrise feels brighter just knowing you are in my life.',
+        am: 'አንቺ በሕይወቴ ውስጥ ስላለሽ እያንዳንዱ ንጋት የበለጠ ያምራል።'
+      },
+      {
+        tag: 'FOREVER NOTE',
+        en: 'Thank you for loving me the way you do, Blenyee. Happy New Year 2027! ♡',
+        am: 'ስለ ፍቅርሽ ሁሉ አመሰግናለሁ ብሌንዬ። መልካም አዲስ ዓመት 2027! ♡'
+      }
+    ];
 
     /* Build Top Fairy Lights */
     const lightsBar = document.getElementById('lights-bar');
@@ -1116,7 +1686,32 @@
       lightsBar.appendChild(b);
     }
 
-    /* Fallback SVG Generator so Polaroids always look cute even without external images */
+    /* Live 2027 Countdown (Ethiopia Time UTC+3) */
+    const target2027 = new Date('2027-01-01T00:00:00+03:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = target2027 - now;
+      const el = document.getElementById('countdown-text');
+      if (!el) return;
+      if (diff <= 0) {
+        el.innerHTML = 'Happy 2027 Together, Blenyee! 🥂 Tap for Fireworks';
+      } else {
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        const pad = n => String(n).padStart(2, '0');
+        el.innerHTML = `2027 in <span class="countdown-num">${pad(hrs)}h : ${pad(mins)}m : ${pad(secs)}s</span>`;
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function celebrateNow(ev) {
+      burstHearts(ev);
+      launchCelebrationBurst(6);
+    }
+
+    /* Fallback SVG Generator */
     function makeFallbackCard(index) {
       const palettes = [
         ['#2b2d6e', '#ff758f'], ['#1d3557', '#ffd166'], ['#3c1642', '#ff8fab'],
@@ -1176,6 +1771,9 @@
         videoEl.style.display = 'none';
         fallbackEl.style.display = 'flex';
       };
+      videoEl.addEventListener('play', () => {
+        stopMusicBox();
+      });
     } else {
       videoEl.style.display = 'none';
       fallbackEl.style.display = 'flex';
@@ -1194,7 +1792,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (id !== 'screen-song') {
         videoEl.pause();
-        stopMusicBox();
+      }
+      if (id === 'screen-wishes') {
+        setTimeout(initScratchCard, 80);
       }
       launchCelebrationBurst(3);
     }
@@ -1215,7 +1815,7 @@
       if (e.key === 'Enter' || e.key === ' ') openEnvelope();
     });
 
-    /* Lightbox / Slideshow */
+    /* Lightbox / Slideshow + Touch Swipe */
     let currentIdx = 0;
     let autoplayTimer = null;
 
@@ -1264,11 +1864,154 @@
       document.getElementById('lightbox').classList.remove('open');
     }
 
+    let touchStartX = 0;
+    const lbCard = document.getElementById('lightbox-card');
+    lbCard.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lbCard.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    /* Love Jar Logic */
+    let jarIdx = -1;
+    const openedSet = new Set();
+    function pullJarNote(ev) {
+      const jarEl = document.getElementById('love-jar-btn');
+      const cardEl = document.getElementById('jar-note-card');
+      jarEl.classList.remove('shake');
+      void jarEl.offsetWidth;
+      jarEl.classList.add('shake');
+
+      jarIdx = (jarIdx + 1) % LOVE_NOTES.length;
+      openedSet.add(jarIdx);
+      const note = LOVE_NOTES[jarIdx];
+
+      document.getElementById('jar-tag').textContent = note.tag;
+      document.getElementById('jar-text-en').textContent = note.en;
+      document.getElementById('jar-text-am').textContent = note.am;
+      document.getElementById('jar-counter').textContent = `${openedSet.size} / ${LOVE_NOTES.length} notes opened`;
+
+      cardEl.classList.remove('pop');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('pop');
+      if (ev) burstHearts(ev);
+    }
+
+    /* Scratch-Off Golden Ticket */
+    let scratchReady = false;
+    let scratchRevealed = false;
+    function initScratchCard() {
+      const wrap = document.getElementById('scratch-wrap');
+      const sc = document.getElementById('scratch-canvas');
+      if (!wrap || !sc || scratchReady) return;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width === 0) return;
+      sc.width = rect.width;
+      sc.height = rect.height;
+      const sctx = sc.getContext('2d');
+
+      const grad = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+      grad.addColorStop(0, '#c9922c');
+      grad.addColorStop(0.35, '#fff1b8');
+      grad.addColorStop(0.65, '#e2b144');
+      grad.addColorStop(1, '#b67d1e');
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, sc.width, sc.height);
+
+      // Subtle shimmer dots
+      sctx.fillStyle = 'rgba(255,255,255,0.28)';
+      for (let i = 0; i < 65; i++) {
+        sctx.beginPath();
+        sctx.arc(Math.random() * sc.width, Math.random() * sc.height, Math.random() * 2 + 0.6, 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      sctx.fillStyle = '#5a3508';
+      sctx.font = '600 17px Montserrat, sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText('✨ SCRATCH HERE ✨', sc.width / 2, sc.height / 2 - 4);
+      sctx.font = '13px Montserrat, sans-serif';
+      sctx.fillText('Your 2027 Golden Ticket', sc.width / 2, sc.height / 2 + 18);
+
+      let drawing = false;
+      let strokes = 0;
+
+      function getPos(e) {
+        const r = sc.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      }
+
+      function scratchAt(e) {
+        if (!drawing) return;
+        const { x, y } = getPos(e);
+        sctx.globalCompositeOperation = 'destination-out';
+        sctx.beginPath();
+        sctx.arc(x, y, 22, 0, Math.PI * 2);
+        sctx.fill();
+        strokes++;
+        if (strokes > 26 && !scratchRevealed) {
+          scratchRevealed = true;
+          sc.style.transition = 'opacity 0.6s ease';
+          sc.style.opacity = '0';
+          sc.style.pointerEvents = 'none';
+          document.getElementById('scratch-hint').textContent = '🎉 Ticket unlocked! Screenshot & claim anytime in 2027 ♡';
+          launchCelebrationBurst(5);
+        }
+      }
+
+      sc.addEventListener('mousedown', e => { drawing = true; scratchAt(e); });
+      window.addEventListener('mouseup', () => { drawing = false; });
+      sc.addEventListener('mousemove', scratchAt);
+      sc.addEventListener('touchstart', e => { drawing = true; scratchAt(e); }, { passive: true });
+      sc.addEventListener('touchend', () => { drawing = false; });
+      sc.addEventListener('touchmove', e => { e.preventDefault(); scratchAt(e); }, { passive: false });
+
+      scratchReady = true;
+    }
+
+    /* Sky Lantern Wish Release */
+    let lanternsSent = 0;
+    function presetWish(text) {
+      document.getElementById('wish-input').value = text;
+      releaseWishLantern();
+    }
+
+    function releaseWishLantern() {
+      const input = document.getElementById('wish-input');
+      const wishText = (input.value || '').trim() || 'Happy 2027 Together ♡';
+      const layer = document.getElementById('lantern-layer');
+
+      const lantern = document.createElement('div');
+      lantern.className = 'sky-lantern';
+      const leftPct = 12 + Math.random() * 72;
+      const sway = (Math.random() * 60 - 30).toFixed(0) + 'px';
+      lantern.style.left = leftPct + '%';
+      lantern.style.setProperty('--sway', sway);
+      lantern.innerHTML = `
+        <div class="lantern-body">2027<br/>♡</div>
+        <div class="lantern-flame"></div>
+        <div class="lantern-label"></div>
+      `;
+      lantern.querySelector('.lantern-label').textContent = wishText;
+      layer.appendChild(lantern);
+
+      lanternsSent++;
+      document.getElementById('lantern-count-msg').textContent =
+        lanternsSent === 1
+          ? '🏮 Your first 2027 wish is floating to the stars!'
+          : `🏮 ${lanternsSent} wishes sent to the 2027 sky ✨`;
+
+      input.value = '';
+      launchCelebrationBurst(2);
+      setTimeout(() => lantern.remove(), 11200);
+    }
+
     /* Heart & Petal Burst */
     function burstHearts(ev) {
       const icons = ['♡', '🌸', '✨', '🌹', '💛'];
-      const x = ev.clientX || window.innerWidth / 2;
-      const y = ev.clientY || window.innerHeight / 2;
+      const x = (ev && ev.clientX) || window.innerWidth / 2;
+      const y = (ev && ev.clientY) || window.innerHeight / 2;
       for (let i = 0; i < 10; i++) {
         const el = document.createElement('span');
         el.className = 'burst-item';
@@ -1282,7 +2025,7 @@
       }
     }
 
-    /* Gentle Romantic Music Box (Web Audio API — works 100% offline) */
+    /* Gentle Romantic Music Box (Web Audio API — works 100% offline across screens) */
     let audioCtx = null;
     let musicPlaying = false;
     let melodyTimer = null;
@@ -1309,6 +2052,21 @@
       osc.stop(audioCtx.currentTime + 1.2);
     }
 
+    function syncMusicUI() {
+      const btn = document.getElementById('music-toggle-btn');
+      const lbl = document.getElementById('music-label');
+      const cov = document.getElementById('album-cover');
+      const pill = document.getElementById('global-music-pill');
+      const pillText = document.getElementById('pill-text');
+      const pillIcon = document.getElementById('pill-icon');
+      if (btn) btn.textContent = musicPlaying ? '⏸' : '▶';
+      if (lbl) lbl.textContent = musicPlaying ? 'Playing...' : 'Play Melody';
+      if (cov) cov.classList.toggle('playing', musicPlaying);
+      if (pill) pill.classList.toggle('active', musicPlaying);
+      if (pillText) pillText.textContent = musicPlaying ? 'Playing' : 'Melody';
+      if (pillIcon) pillIcon.textContent = musicPlaying ? '🎶' : '🎵';
+    }
+
     function toggleMusicBox() {
       if (musicPlaying) {
         stopMusicBox();
@@ -1317,9 +2075,7 @@
         if (!audioCtx) audioCtx = new AudioContext();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         musicPlaying = true;
-        document.getElementById('music-toggle-btn').textContent = '⏸';
-        document.getElementById('music-label').textContent = 'Playing...';
-        document.getElementById('album-cover').classList.add('playing');
+        syncMusicUI();
         playChime(notes[notePos % notes.length]);
         notePos++;
         melodyTimer = setInterval(() => {
@@ -1333,15 +2089,10 @@
       musicPlaying = false;
       if (melodyTimer) clearInterval(melodyTimer);
       melodyTimer = null;
-      const btn = document.getElementById('music-toggle-btn');
-      const lbl = document.getElementById('music-label');
-      const cov = document.getElementById('album-cover');
-      if (btn) btn.textContent = '▶';
-      if (lbl) lbl.textContent = 'Play Melody';
-      if (cov) cov.classList.remove('playing');
+      syncMusicUI();
     }
 
-    /* Animated Fireworks & Starfield Canvas */
+    /* Animated Fireworks & Starfield Canvas + Tap-to-Launch Fireworks */
     const canvas = document.getElementById('fireworks-canvas');
     const ctx = canvas.getContext('2d');
     let W = canvas.width = window.innerWidth;
@@ -1352,7 +2103,7 @@
       H = canvas.height = window.innerHeight;
     });
 
-    const stars = Array.from({ length: 85 }, () => ({
+    const stars = Array.from({ length: 90 }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
       r: Math.random() * 1.6 + 0.4,
@@ -1363,19 +2114,26 @@
     const particles = [];
     const fwColors = ['#ffd166', '#ff758f', '#72efdd', '#c77dff', '#fff1b8', '#ff9f1c'];
 
-    function spawnFirework(x, y) {
+    function spawnFirework(x, y, heartShape = false) {
       const color = fwColors[Math.floor(Math.random() * fwColors.length)];
-      const count = 34;
+      const count = heartShape ? 38 : 34;
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
-        const speed = Math.random() * 3.4 + 1.2;
+        let vx, vy;
+        if (heartShape) {
+          const t = (Math.PI * 2 * i) / count;
+          vx = (16 * Math.pow(Math.sin(t), 3)) * 0.16;
+          vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.16;
+        } else {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+          const speed = Math.random() * 3.4 + 1.2;
+          vx = Math.cos(angle) * speed;
+          vy = Math.sin(angle) * speed;
+        }
         particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
+          x, y, vx, vy,
           life: 1,
           decay: Math.random() * 0.014 + 0.01,
-          color,
+          color: heartShape ? '#ff758f' : color,
           size: Math.random() * 2.2 + 1.2
         });
       }
@@ -1384,14 +2142,22 @@
     function launchCelebrationBurst(count) {
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
-          spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.14 + Math.random() * 0.36));
+          spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.14 + Math.random() * 0.36), i === 0);
         }, i * 240);
       }
     }
 
+    /* Launch firework when tapping empty background */
+    document.addEventListener('click', ev => {
+      if (ev.target.closest('button, input, .hub-item, .envelope-wrap, .polaroid, .note-card, .bouquet-box, .jar-wrap, .scratch-wrap, .countdown-pill, video')) {
+        return;
+      }
+      spawnFirework(ev.clientX, ev.clientY, Math.random() < 0.35);
+    });
+
     setInterval(() => {
       if (particles.length < 180) {
-        spawnFirework(W * (0.12 + Math.random() * 0.76), H * (0.12 + Math.random() * 0.42));
+        spawnFirework(W * (0.12 + Math.random() * 0.76), H * (0.12 + Math.random() * 0.42), false);
       }
     }, 1700);
 
